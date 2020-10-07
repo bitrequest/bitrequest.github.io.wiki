@@ -140,7 +140,7 @@ To check if an incoming payment matches the initial fiat amount, bitrequest uses
 ### 8.5 Connect to a (remote) node
 In currency settings you can enter the address of your remote or local node. Transactions will be scanned by your own node instead of public API's.
 
-### 8.6. Webshop integration
+### 8.6. Webshop integration (Beta)
 Bitrequest can also be used as a checkout for e-commerce websites.  
 Documentation and resources can be found here: [https://github.com/bitrequest/webshop-integration](https://github.com/bitrequest/webshop-integration).  
 A working demo can be found here: [https://www.bitrequest.io/brewery/](https://www.bitrequest.io/brewery/).
