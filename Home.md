@@ -14,7 +14,7 @@ The application generates payment requests which can be used as:
 
 * Point of sale  
 * Shared with whatsapp, sms, email etc.
-* E-commerce checkouts
+* E-commerce checkouts (Beta)
 
 Cryptocurrencies currently supported are:
 Bitcoin, Litecoin, Dogecoin, Nano, Ethereum and Erc20-tokens.
