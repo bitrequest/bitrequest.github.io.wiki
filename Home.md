@@ -49,7 +49,7 @@ Bitrequest has a build in share function which opens your device 'share' dialog 
 Bitrequest does not generate new addresses since it does not hold any seeds / private keys.  
 Addresses need to be added manually.  
 Multiple addresses can be added per cryptocurrency.  
-Priority can be set by dragging addresses higher to the top.
+Priority can be set by dragging addresses higher to the top or you can select randomly.
 
 ## 6. Request overview and status
 Bitrequest saves all shared and received requests and monitors its status by scanning the blockchain.
