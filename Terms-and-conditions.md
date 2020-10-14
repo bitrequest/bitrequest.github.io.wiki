@@ -1,4 +1,4 @@
-# 1 Definitions
+# 1. Definitions
 
 ### Bitrequest:
 
@@ -17,6 +17,6 @@
 
 These terms all refer to the bitrequest application.
 
-# 2 Conditions
+# 2. Conditions
 ## Copyright
 Bitrequest is released under the [GNU Affero General Public License v3.0](https://www.gnu.org/licenses/agpl-3.0.nl.html)
