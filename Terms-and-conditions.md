@@ -5,8 +5,8 @@
 * The github account bitrequest
 * The github repo https://github.com/bitrequest/bitrequest.github.io
 * The domain and contents of:  
-[bitrequest.github.io](https://bitrequest.github.io)  
 [app.bitrequest.io](https://app.bitrequest.io)  
+[bitrequest.github.io](https://bitrequest.github.io)    
 [bitrequest.web.app](https://bitrequest.web.app)  
 
 * The IOS app bitrequest
