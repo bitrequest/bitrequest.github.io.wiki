@@ -18,4 +18,5 @@
 These terms all refer to the bitrequest application.
 
 # 2 Conditions
-Bitrequest can be used unconditionally with the exception of fraudulent activities in any form.
+##Copyright
+Bitrequest is released under the [GNU Affero General Public License v3.0](https://www.gnu.org/licenses/agpl-3.0.nl.html)
