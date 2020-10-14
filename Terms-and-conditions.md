@@ -1,4 +1,4 @@
-# 1 Terms
+# 1 Definitions
 
 ### Bitrequest:
 
