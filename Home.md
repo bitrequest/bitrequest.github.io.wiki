@@ -59,27 +59,20 @@ Bitrequest saves all shared and received requests and monitors its status by sca
 ### 7.1 Account name
 Set your name or company name. A recipient of your request will see this name on his request.
 
-### 7.2 Local fiat currency
+### 7.2 Contact form
+When bitrequest is integrated in a webshop, this form can be used to provide billing / shipping information.
+
+### 7.3 Local fiat currency
 Set your countries local currency or one of 170 world currencies.
 
-### 7.3 Security
-Someone with access to your device could potentially change your stored addresses or look into request details. You can prevent this by entering a pinlock in the app settings. The app will ask for a pincode when entering your admin area.
-
-### 7.4 Backup
-Bitrequest saves all your data on your device. When you clear your device storage all data will be lost.
-Bitrequest gives frequent reminders to backup your data. This can be done by downloading a backup file (json format) or by logging in with your google account. Backups wil be done to your google drive account on every change made in your app. Please take a look at Bitrequest's [Privacy policy](https://github.com/bitrequest/bitrequest.github.io/wiki/Privacy-Disclaimer#backups-with-google-drive).
-
-### 7.5 Restore from Backup
-Restore your data from a previous backup or import your data from a different device.
-
-### 7.6 Cryptocurrency price API
+### 7.4 Cryptocurrency price API
 Choose where bitrequest gets it's crypto Exchange rates from:
 
 * [Coinmarketcap](https://coinmarketcap.com) (default)
 * [Coinpaprika](https://coinpaprika.com)
 * [Coingecko](https://www.coingecko.com)
 
-### 7.7 Fiat price API
+### 7.5 Fiat price API
 Choose where bitrequest gets it's fiat Exchange rates from:
 
 * [Fixer](https://fixer.io) (default)
@@ -87,7 +80,7 @@ Choose where bitrequest gets it's fiat Exchange rates from:
 * [Exchangeratesapi](https://exchangeratesapi.io)
 * [Currencylayer](https://currencylayer.com)
 
-### 7.8 Url shortener
+### 7.6 Url shortener
 When sharing a request, request urls get shortened by default:
 
 * [Firebase](https://firebase.google.com) (default)
@@ -95,13 +88,23 @@ When sharing a request, request urls get shortened by default:
 
 Or turn off url shortening. Please take a look at Bitrequest's [Privacy policy](https://github.com/bitrequest/bitrequest.github.io/wiki/Privacy-Disclaimer#url-shorteners).
 
-### 7.9 API keys
+### 7.7 Backup
+Bitrequest saves all your data on your device. When you clear your device storage all data will be lost.
+Bitrequest gives frequent reminders to backup your data. This can be done by downloading a backup file (json format) or by logging in with your google account. Backups wil be done to your google drive account on every change made in your app. Please take a look at Bitrequest's [Privacy policy](https://github.com/bitrequest/bitrequest.github.io/wiki/Privacy-Disclaimer#backups-with-google-drive).
+
+### 7.8 Restore from Backup
+Restore your data from a previous backup or import your data from a different device.
+
+### 7.9 Security
+Someone with access to your device could potentially change your stored addresses or look into request details. You can prevent this by entering a pinlock in the app settings. The app will ask for a pincode when entering your admin area.
+
+### 7.10 API Proxys
+See 8.1
+
+### 7.11 API keys
 Enter your API keys here. By default bitrequest's api keys are used. These are all free API keys which can reach their limits if bitrequest get's used a lot. Bitrequest will stop working properly. By providing your own api keys limits are reduced to your own usage.
 
-### 7.10 Contact form
-When bitrequest is integrated in a webshop, this form can be used to provide billing / shipping information.
-
-### 7.11 Cache control / updates
+### 7.12 Cache control / updates
 Check for updates or clear your appdata.
 
 ## 8. Technical details
