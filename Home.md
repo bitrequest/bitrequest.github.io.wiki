@@ -17,10 +17,11 @@ The application generates payment requests which can be used as:
 * E-commerce checkouts (Beta)
 
 Cryptocurrencies currently supported are:
-Bitcoin, Litecoin, Dogecoin, Nano, Ethereum and Erc20-tokens.
+Bitcoin, Litecoin, Dogecoin, Monero, Nano, Ethereum and Erc20-tokens.
 
 Bitrequest was build as a non profit project by [XpressZo](https://www.xpresszo.com/) with the goal for wider crypto adoption.  
  [Donations](https://www.bitrequest.io/donate/) are welcome.  
+
 ### Goals
 * Wider crypto adoption
 * Improving and maintaining bitrequest  
@@ -46,8 +47,12 @@ Each request has a unique URL which can be shared with whatsapp, sms, email etc.
 Bitrequest has a build in share function which opens your device 'share' dialog and automatically shortens the URL (optional).
 
 ## 5. Crypto addresses
-Bitrequest does not generate new addresses since it does not hold any seeds / private keys.  
-Addresses need to be added manually.  
+Addresses can be added;
+
+* Manually
+* Derived from Bip39 12-word secret phrase
+* Derived from Bip32 Xpub
+
 Multiple addresses can be added per cryptocurrency.  
 Priority can be set by dragging addresses higher to the top or you can select randomly.
 
