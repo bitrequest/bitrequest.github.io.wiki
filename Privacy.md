@@ -15,7 +15,7 @@ Bitrequest stores the following data locally on your device:
 * Settings
 * Bip39 secret phrase (if generated)*
 
-*_The Bip39 12-word secret phrase gets generated and stored securely on your device and is not accessible by third parties._
+*_The Bip39 12-word secret phrase gets generated and stored securely on your device and is not accessible by third parties._*
   
 ## Network access
 
