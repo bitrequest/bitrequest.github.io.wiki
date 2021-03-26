@@ -7,13 +7,15 @@ Bitrequest is a tool for accepting cryptocurrencies. It's not possible to send a
 
 Bitrequest does not connect to a central database. All data gets stored locally on the users device.  
 Bitrequest does not store any personal data.  
-Bitrequest does not store private keys.  
 
 Bitrequest stores the following data locally on your device:  
 
 * Addresses
 * Transaction data (Value, Transaction date, Transaction hash, Confirmations)  
 * Settings
+* Bip39 secret phrase (if generated)*
+
+*_The Bip39 12-word secret phrase gets generated and stored securely on your device and is not accessible by third parties._
   
 ## Network access
 
