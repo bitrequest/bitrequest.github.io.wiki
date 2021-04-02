@@ -155,7 +155,7 @@ A working demo can be found here: [https://www.bitrequest.io/brewery/](https://w
 
 ## 9. Native apps (IOS and Android)
 Bitrequest is available for IOS in the [appstore](https://itunes.apple.com/us/app/bitrequest/id1484815377?ls=1&mt=8) and for android on [google play](https://play.google.com/store/apps/details?id=io.bitrequest.app).  
-These 'native apps' are 'wrappers' for the PWA (Progressive Web Application) [app.bitrequest.io](https://app.bitrequest.io) and facilitate a more uniform workflow since web applications are heavily dependent on the type of webbrowser.
+These 'native apps' are 'wrappers' for the PWA (Progressive Web Application) [bitrequest.github.io](https://bitrequest.github.io) and facilitate a more uniform workflow since web applications are heavily dependent on the type of webbrowser.
 
 ## 10. Privacy / Disclaimer
 [Privacy / Disclaimer](https://github.com/bitrequest/bitrequest.github.io/wiki/Privacy/)
