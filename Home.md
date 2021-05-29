@@ -17,7 +17,7 @@ The application generates payment requests which can be used as:
 * E-commerce checkouts (Beta)
 
 Cryptocurrencies currently supported are:
-Bitcoin, Litecoin, Dogecoin, Monero, Nano, Ethereum and Erc20-tokens.
+Bitcoin, Litecoin, Dogecoin, Monero, Nano, Bitcoin-cash, Ethereum and Erc20-tokens.
 
 Bitrequest was build as a non profit project by [XpressZo](https://www.xpresszo.com/) with the goal for wider crypto adoption.  
  [Donations](https://www.bitrequest.io/donate/) are welcome.  
