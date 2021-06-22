@@ -138,27 +138,39 @@ API keys can also be entered in the apps setting page. Using your own API keys g
 All API keys are configured in the [keys file](https://github.com/bitrequest/bitrequest.github.io/blob/master/api/keys.php) and run on the official online webapp: [app.bitrequest.io](https://app.bitrequest.io).  
 They are left blank in the github repository to prevent them from being used for other applications than bitrequest.
 
-### 8.3 Confirmations
+### 8.3 Permissions
+Limit your app access with readonly permissions by choosing cashier.
+
+### 8.4 Team invite
+Invite team members (staff, employees etc.) to make requests on your behalf.  
+This will install Bitrequest on your team member's device, pre-installed with your public keys and restricted access (cashier).  
+Your team members are unable to access funds or make changes.
+
+## 9. Coin settings
+
+### 9.1 Confirmations
 For Proof of work coins like Bitcoin, you can set a minimum of confirmations before a request's status gets confirmed to 'paid'. This is more secure for larger payments. For smaller payments like coffee, you might consider going for 0 confirmations, which will give you instant confirmations with a small risk for double spends.
 
-### 8.4 Get historical exchange rates
+### 9.2 Connect to a (remote) node
+In currency settings you can enter the address of your remote or local node. Transactions will be scanned by your own node instead of public API's.
+
+## 10. General features
+
+### 10.1 Get historical exchange rates
 When a request is sent to someone in fiat currency, the time between sending and the time of payment has most probably passed significantly enough for substantial price fluctuations, considering the volatile nature of crypto markets.  
 To check if an incoming payment matches the initial fiat amount, bitrequest uses external API's to lookup the historical exchange-rate during the time the payment was sent and checks if the amount received in fiat during that time matches the original request amount. 
 
-### 8.5 Connect to a (remote) node
-In currency settings you can enter the address of your remote or local node. Transactions will be scanned by your own node instead of public API's.
-
-### 8.6. Webshop integration (Beta)
+### 10.2. Webshop integration (Beta)
 Bitrequest can also be used as a checkout for e-commerce websites.  
 Documentation and resources can be found here: [https://github.com/bitrequest/webshop-integration](https://github.com/bitrequest/webshop-integration).  
 A working demo can be found here: [https://www.bitrequest.io/brewery/](https://www.bitrequest.io/brewery/).
 
-## 9. Native apps (IOS and Android)
+## 11. Native apps (IOS and Android)
 Bitrequest is available for IOS in the [appstore](https://itunes.apple.com/us/app/bitrequest/id1484815377?ls=1&mt=8) and for android on [google play](https://play.google.com/store/apps/details?id=io.bitrequest.app).  
 These 'native apps' are 'wrappers' for the PWA (Progressive Web Application) [bitrequest.github.io](https://bitrequest.github.io) and facilitate a more uniform workflow since web applications are heavily dependent on the type of webbrowser.
 
-## 10. Privacy / Disclaimer
+## 12. Privacy / Disclaimer
 [Privacy / Disclaimer](https://github.com/bitrequest/bitrequest.github.io/wiki/Privacy/)
 
-## 11. Terms and conditions
+## 13. Terms and conditions
 [Terms and conditions](https://github.com/bitrequest/bitrequest.github.io/wiki/Terms-and-conditions/)
