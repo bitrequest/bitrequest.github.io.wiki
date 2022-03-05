@@ -131,11 +131,11 @@ When downloaded it can run on your desktop by double clicking index.html
 There's a small amount of php for caching / proxying api calls which has to run on a server: [https://github.com/bitrequest/bitrequest.github.io/tree/master/api](https://github.com/bitrequest/bitrequest.github.io/tree/master/api).
 
 API calls are proxied by default through [app.bitrequest.io](https://app.bitrequest.io). This is done so the app can be used out of the box without applying for API keys yourself.
-If you have the code running on your own server you can use that as a proxy instead. In that case, you will have to set the host in the [config-file](https://github.com/bitrequest/bitrequest.github.io/blob/2092c16e0d05aa10a6be01d61b55b4f7ebcd915b/assets/js/bitrequest_config.js#L2) and provide your own API keys.
+If you have the code running on your own server you can use that as a proxy instead. In that case, you will have to set the host in the [config-file](https://github.com/bitrequest/bitrequest.github.io/blob/master/assets_js_bitrequest_config.js#L2) and provide your own API keys.
 API keys can also be entered in the apps setting page. Using your own API keys gives you more control and prevents API limits being reached if the app gets used by lots of people.
 
 ### 8.2 API keys
-All API keys are configured in the [keys file](https://github.com/bitrequest/bitrequest.github.io/blob/master/api/keys.php) and run on the official online webapp: [app.bitrequest.io](https://app.bitrequest.io).  
+All API keys are configured in the [config file](https://github.com/bitrequest/bitrequest.github.io/blob/master/api/config.php) and run on the official online webapp: [app.bitrequest.io](https://app.bitrequest.io).  
 They are left blank in the github repository to prevent them from being used for other applications than bitrequest.
 
 ### 8.3 Permissions
