@@ -14,7 +14,7 @@ The application generates payment requests which can be used as:
 
 * Point of sale  
 * Shared with whatsapp, sms, email etc.
-* E-commerce checkouts (Beta)
+* E-commerce checkouts
 
 Cryptocurrencies currently supported are:
 Bitcoin, Litecoin, Dogecoin, Monero, Nano, Bitcoin-cash, Ethereum and Erc20-tokens.
@@ -160,7 +160,7 @@ In currency settings you can enter the address of your remote or local node. Tra
 When a request is sent to someone in fiat currency, the time between sending and the time of payment has most probably passed significantly enough for substantial price fluctuations, considering the volatile nature of crypto markets.  
 To check if an incoming payment matches the initial fiat amount, bitrequest uses external API's to lookup the historical exchange-rate during the time the payment was sent and checks if the amount received in fiat during that time matches the original request amount. 
 
-### 10.2. Webshop integration (Beta)
+### 10.2. Webshop integration
 Bitrequest can also be used as a checkout for e-commerce websites.  
 Documentation and resources can be found here: [https://github.com/bitrequest/webshop-integration](https://github.com/bitrequest/webshop-integration).  
 A working demo can be found here: [https://www.bitrequest.io/brewery/](https://www.bitrequest.io/brewery/).
