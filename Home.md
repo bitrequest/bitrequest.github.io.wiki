@@ -25,7 +25,6 @@ Bitrequest was build as a non profit project by [XpressZo](https://www.xpresszo.
 ### Goals
 * Wider crypto adoption
 * Improving and maintaining bitrequest  
-* Adding more cryptocurrencies
 
 ## 2. Payment requests
 
