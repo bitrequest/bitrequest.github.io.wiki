@@ -5,70 +5,70 @@ This is the flowchart of the web application, excluding the Google token/OAuth f
 
 ```mermaid
 flowchart TD
-    %% Application Initialization
-    A[Index.html Loaded] --> B[Load Config, Assets, Language Files, & Local Storage Data]
-    B --> C[Initialize JS Libraries, Crypto Utils, & jQuery]
-    C --> D[User Authentication / Pinlock Check]
-    D --> E[Initialize Core Modules & Dashboard UI]
+%% Application Initialization
+A["Index.html Loaded"] --> B["Load Config, Assets, Language Files, & Local Storage Data"]
+B --> C["Initialize JS Libraries, Crypto Utils, & jQuery"]
+C --> D["User Authentication / Pinlock Check"]
+D --> E["Initialize Core Modules & Dashboard UI"]
 
-    %% Core Modules Setup
-    E --> F[Currency/Address Management Module]
-    E --> G[Payment Processing Module]
-    E --> H[Blockchain Payment Monitoring Module]
-    E --> I[Socket & Polling Module]
-    E --> J[Settings Module]
+%% Core Modules Setup
+E --> F["Currency/Address Management Module"]
+E --> G["Payment Processing Module"]
+E --> H["Blockchain Payment Monitoring Module"]
+E --> I["Socket & Polling Module"]
+E --> J["Settings Module"]
 
-    %% Settings Flow (Configurable Options)
-    J --> K[Set Confirmations, API Keys, RPC Nodes, Fiat Currency, Pincode, Permissions (Admin/Cashier Mode)]
-    K --> E
+%% Settings Flow (Configurable Options)
+J --> K["Set Confirmations, API Keys, RPC Nodes, Fiat Currency, Pincode, Permissions (Admin/Cashier Mode)"]
+K --> E
 
-    %% Currency/Address Management Flow
-    F --> L[Add/Manage Addresses: Manual Entry, QR Scan, Bip39/Xpub Derivation, Arrange Priority]
-    L --> M[Save to Local Storage]
-    M --> N[Update Dashboard: Currencies Section]
-    N --> O[User Ready for Request Creation?]
-    O -- Yes --> P
-    O -- No --> AA
+%% Currency/Address Management Flow
+F --> L["Add/Manage Addresses: Manual Entry, QR Scan, Bip39/Xpub Derivation, Arrange Priority"]
+L --> M["Save to Local Storage"]
+M --> N["Update Dashboard: Currencies Section"]
+N --> O["User Ready for Request Creation?"]
+O -- Yes --> P
+O -- No --> AA
 
-    %% Payment Request Creation Flow (Expanded)
-    G --> P[User Initiates Payment Request Creation (POS or Share)]
-    P --> Q[Select Currency & Address]
-    Q --> R[Input Amount in Fiat/Crypto + Metadata (Title, Description)]
-    R --> S[Real-Time Fiat-to-Crypto Conversion via Cached Exchange Rates (CoinGecko/etc.)]
-    S --> T[Generate URI & QR Code (Supports Lightning Bolt11/LNURL, NFC/Boltcard)]
-    T --> U[Share Request: Device Share Dialog, URL Shortening, or Display for POS]
-    U --> V[Save Request to Local Storage (Incoming/Outgoing/Local)]
-    V --> W[Scan for Open Requests in Dashboard: Requests Section]
+%% Payment Request Creation Flow (Expanded)
+G --> P["User Initiates Payment Request Creation (POS or Share)"]
+P --> Q["Select Currency & Address"]
+Q --> R["Input Amount in Fiat/Crypto + Metadata (Title, Description)"]
+R --> S["Real-Time Fiat-to-Crypto Conversion via Cached Exchange Rates (CoinGecko/etc.)"]
+S --> T["Generate URI & QR Code (Supports Lightning Bolt11/LNURL, NFC/Boltcard)"]
+T --> U["Share Request: Device Share Dialog, URL Shortening, or Display for POS"]
+U --> V["Save Request to Local Storage (Incoming/Outgoing/Local)"]
+V --> W["Scan for Open Requests in Dashboard: Requests Section"]
 
-    %% Fetching Transaction Data (Monitoring Flow)
-    H --> X[Open WebSocket/Polling When QR Visible or Request Active]
-    X --> Y[Monitor Address via Coin-Specific APIs/Nodes (e.g., Blockcypher/Electrum for BTC, Infura/Etherscan for ETH, Lightning Nodes)]
-    W --> Z[Retrieve Next Open Request]
-    Z --> Y
-    Y --> AB[Fetch Transaction Data & Historical Exchange Rates]
+%% Fetching Transaction Data (Monitoring Flow)
+H --> X["Open WebSocket/Polling When QR Visible or Request Active"]
+X --> Y["Monitor Address via Coin-Specific APIs/Nodes (e.g., Blockcypher/Electrum for BTC, Infura/Etherscan for ETH, Lightning Nodes)"]
+W --> Z["Retrieve Next Open Request"]
+Z --> Y
+Y --> AB["Fetch Transaction Data & Historical Exchange Rates"]
 
-    %% Processing Transaction Data
-    AB --> AC[Display Transaction Info in Request Dialog]
-    AC --> AD[Match Transaction with Request: Compare Crypto Amounts & Fiat Equivalent (Adjust for Volatility)]
-    AD --> AE[Check Confirmations (User-Set Threshold, e.g., 0 for Small Payments)]
+%% Processing Transaction Data
+AB --> AC["Display Transaction Info in Request Dialog"]
+AC --> AD["Match Transaction with Request: Compare Crypto Amounts & Fiat Equivalent (Adjust for Volatility)"]
+AD --> AE["Check Confirmations (User-Set Threshold, e.g., 0 for Small Payments)"]
 
-    %% Decision & Outcome
-    AE -- Match & Confirmed --> AF[Mark Transaction as Paid/Complete]
-    AE -- Pending Confirmations --> AG[Mark as Pending & Continue Monitoring]
-    AE -- No Match --> AH[Error/No Match: Continue Scanning or Notify User]
-    AF --> AI[Update UI with Status: Requests Section (Instant Feedback via WebSockets)]
-    AG --> AI
-    AH --> W
-    AI --> AJ[Generate Receipt (PDF/CSV Export), Archive Request if Complete]
-    AJ --> AK[Update Dashboard: Archive Section]
+%% Decision & Outcome
+AE -- "Match & Confirmed" --> AF["Mark Transaction as Paid/Complete"]
+AE -- "Pending Confirmations" --> AG["Mark as Pending & Continue Monitoring"]
+AE -- "No Match" --> AH["Error/No Match: Continue Scanning or Notify User"]
+AF --> AI["Update UI with Status: Requests Section (Instant Feedback via WebSockets)"]
+AG --> AI
+AH --> W
+AI --> AJ["Generate Receipt (PDF/CSV Export), Archive Request if Complete"]
+AJ --> AK["Update Dashboard: Archive Section"]
 
-    %% End or Repeat
-    AK --> AL[Check for Additional Requests or User Actions]
-    AL -- Yes --> W
-    AL -- No --> AA[Idle / Await New Request or User Action (e.g., View Details, Backup JSON, Team Invite)]
-    AA --> P
-    AA --> L
-    AA --> K
+%% End or Repeat
+AK --> AL["Check for Additional Requests or User Actions"]
+AL -- Yes --> W
+AL -- No --> AA["Idle / Await New Request or User Action (e.g., View Details, Backup JSON, Team Invite)"]
+AA --> P
+AA --> L
+AA --> K
 ```
 
 ---
