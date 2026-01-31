@@ -105,7 +105,7 @@ Requests include metadata:
 Addresses can be added:
 
 * **Manually** — With QR scanning support
-* **BIP39 seed phrase** — 12/15/18/21/24 word mnemonics
+* **BIP39 seed phrase** — 12 word mnemonics
 * **Extended public keys** — xpub, zpub, Ltub, dgub, kpub
 
 ### HD Wallet Derivation Paths
@@ -177,7 +177,6 @@ Choose where Bitrequest gets its fiat exchange rates from:
 ### 7.6 URL Shortener
 When sharing a request, URLs can be shortened:
 
-* [Firebase Dynamic Links](https://firebase.google.com) (default)
 * [Bitly](https://bitly.com)
 * Bitrequest's built-in URL shortener
 * Or disable URL shortening
@@ -384,7 +383,6 @@ Bitrequest is available on:
 
 These native apps are wrappers for the PWA [bitrequest.github.io](https://bitrequest.github.io), providing:
 * Consistent experience across browsers
-* Push notifications
 * Native sharing
 * App store discoverability
 
@@ -396,6 +394,7 @@ Interactive test suites for verifying crypto implementations:
 
 * **[BIP39 Utils Tests](https://bitrequest.github.io/unit_tests_bip39_utils.html)** — HD wallet derivation, xpub/kpub generation
 * **[Crypto Utils Tests](https://bitrequest.github.io/unit_tests_crypto_utils.html)** — Address generation, hashing, encoding
+* **[XMR Utils Tests](https://bitrequest.github.io/unit_tests_xmr_utils.html)** — Address generation, Monero related cryptography
 
 ---
 
