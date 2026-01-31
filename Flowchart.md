@@ -1,13 +1,12 @@
-
 # Web Application Flowchart
 
-This is the flowchart of the web application, excluding the Google token/OAuth functionality. It focuses on the blockchain payment monitoring, transaction matching, and real-time updates.
+This flowchart illustrates the Bitrequest web application architecture, focusing on blockchain payment monitoring, transaction matching, and real-time updates.
 
 ```mermaid
 flowchart TD
 %% Application Initialization
 A["Index.html Loaded"] --> B["Load Config, Assets, Language Files, & Local Storage Data"]
-B --> C["Initialize JS Libraries, Crypto Utils, & jQuery"]
+B --> C["Initialize JS Libraries:<br/>• sjcl.js (Crypto primitives)<br/>• crypto_utils.js (secp256k1, hashing, encoding)<br/>• bip39_utils.js (HD wallet derivation)"]
 C --> D["User Authentication / Pinlock Check"]
 D --> E["Initialize Core Modules & Dashboard UI"]
 
@@ -18,85 +17,221 @@ E --> H["Blockchain Payment Monitoring Module"]
 E --> I["Socket & Polling Module"]
 E --> J["Settings Module"]
 
-%% Settings Flow (Configurable Options)
-J --> K["Set Confirmations, API Keys, RPC Nodes, Fiat Currency, Pincode, Permissions (Admin/Cashier Mode)"]
+%% Settings Flow
+J --> K["Configure Settings:<br/>• Confirmations per coin<br/>• API keys & RPC nodes<br/>• Fiat currency (170+)<br/>• PIN & permissions<br/>• Backup (JSON/Google Drive)"]
 K --> E
 
 %% Currency/Address Management Flow
-F --> L["Add/Manage Addresses: Manual Entry, QR Scan, Bip39/Xpub Derivation, Arrange Priority"]
-L --> M["Save to Local Storage"]
+F --> L["Add/Manage Addresses"]
+L --> L1["Manual Entry + QR Scan"]
+L --> L2["BIP39 Seed Derivation:<br/>12/15/18/21/24 words"]
+L --> L3["Extended Key Import:<br/>xpub, zpub, Ltub, dgub, kpub"]
+L --> L4["Monero View Key Import"]
+L --> L5["Lightning Node Connect:<br/>LND / LNbits / CLNRest"]
+
+L1 --> M["Save to Local Storage"]
+L2 --> M
+L3 --> M
+L4 --> M
+L5 --> M
+
 M --> N["Update Dashboard: Currencies Section"]
-N --> O["User Ready for Request Creation?"]
+N --> O{"User Ready for<br/>Request Creation?"}
 O -- Yes --> P
 O -- No --> AA
 
-%% Payment Request Creation Flow (Expanded)
-G --> P["User Initiates Payment Request Creation (POS or Share)"]
-P --> Q["Select Currency & Address"]
-Q --> R["Input Amount in Fiat/Crypto + Metadata (Title, Description)"]
-R --> S["Real-Time Fiat-to-Crypto Conversion via Cached Exchange Rates (CoinGecko/etc.)"]
-S --> T["Generate URI & QR Code (Supports Lightning Bolt11/LNURL, NFC/Boltcard)"]
-T --> U["Share Request: Device Share Dialog, URL Shortening, or Display for POS"]
-U --> V["Save Request to Local Storage (Incoming/Outgoing/Local)"]
-V --> W["Scan for Open Requests in Dashboard: Requests Section"]
+%% Payment Request Creation Flow
+G --> P["User Initiates Payment Request"]
+P --> P1["Point of Sale Mode"]
+P --> P2["Share Mode"]
 
-%% Fetching Transaction Data (Monitoring Flow)
-H --> X["Open WebSocket/Polling When QR Visible or Request Active"]
-X --> Y["Monitor Address via Coin-Specific APIs/Nodes (e.g., Blockcypher/Electrum for BTC, Infura/Etherscan for ETH, Lightning Nodes)"]
+P1 --> Q
+P2 --> Q
+
+Q["Select Currency & Address"]
+Q --> Q1{"Currency Type?"}
+
+Q1 -- "BTC/LTC/DOGE/DASH/BCH" --> R1["Standard UTXO Address"]
+Q1 -- "Lightning" --> R2["Generate Invoice:<br/>BOLT11 / LNURL"]
+Q1 -- "ETH/ERC20/L2" --> R3["EVM Address<br/>(Base/Arbitrum/Polygon/BSC)"]
+Q1 -- "Monero" --> R4["Stealth Address +<br/>View Key for Scanning"]
+Q1 -- "Kaspa" --> R5["Kaspa Address<br/>(40-bit bech32 checksum)"]
+Q1 -- "Nano/Nimiq" --> R6["Native Address Format"]
+
+R1 --> R
+R2 --> R
+R3 --> R
+R4 --> R
+R5 --> R
+R6 --> R
+
+R["Input Amount + Metadata:<br/>• Fiat or crypto amount<br/>• Title, description (BIP21)"]
+R --> S["Real-Time Conversion:<br/>Fiat ↔ Crypto via cached rates<br/>(CMC/CoinPaprika/CoinGecko)"]
+S --> T["Generate URI & QR Code"]
+T --> T1{"Lightning?"}
+T1 -- Yes --> T2["BOLT11/LNURL Invoice +<br/>NFC/Boltcard Support"]
+T1 -- No --> T3["Standard URI:<br/>bitcoin:/ethereum:/kaspa:/etc."]
+
+T2 --> U
+T3 --> U
+
+U["Share Request:<br/>• Device share dialog<br/>• URL shortening (Firebase/Bitly)<br/>• Display QR for POS"]
+U --> V["Save Request to Local Storage"]
+V --> W["Dashboard: Requests Section"]
+
+%% Blockchain Monitoring Flow
+H --> X["Open Monitoring Connection"]
+X --> X1{"Connection Type?"}
+
+X1 -- "WebSocket" --> X2["Real-time via:<br/>BlockCypher, mempool.space"]
+X1 -- "Polling" --> X3["Interval polling via<br/>block explorers"]
+X1 -- "Personal Node" --> X4["Direct RPC:<br/>Electrum, Infura, Alchemy"]
+X1 -- "Lightning Node" --> X5["Invoice status via:<br/>LND/LNbits/CLNRest API"]
+X1 -- "Monero Node" --> X6["View key scanning via:<br/>Remote node / LWS"]
+
+X2 --> Y
+X3 --> Y
+X4 --> Y
+X5 --> Y
+X6 --> Y
+
 W --> Z["Retrieve Next Open Request"]
-Z --> Y
-Y --> AB["Fetch Transaction Data & Historical Exchange Rates"]
+Z --> Y["Monitor Address/Invoice"]
+Y --> AB["Fetch Transaction Data +<br/>Historical Exchange Rates"]
 
-%% Processing Transaction Data
-AB --> AC["Display Transaction Info in Request Dialog"]
-AC --> AD["Match Transaction with Request: Compare Crypto Amounts & Fiat Equivalent (Adjust for Volatility)"]
-AD --> AE["Check Confirmations (User-Set Threshold, e.g., 0 for Small Payments)"]
+%% Transaction Processing
+AB --> AC["Display Transaction Info"]
+AC --> AD["Match Transaction with Request:<br/>• Compare crypto amounts<br/>• Calculate fiat equivalent<br/>• Adjust for volatility window"]
 
-%% Decision & Outcome
-AE -- "Match & Confirmed" --> AF["Mark Transaction as Paid/Complete"]
-AE -- "Pending Confirmations" --> AG["Mark as Pending & Continue Monitoring"]
-AE -- "No Match" --> AH["Error/No Match: Continue Scanning or Notify User"]
-AF --> AI["Update UI with Status: Requests Section (Instant Feedback via WebSockets)"]
+AD --> AE{"Check Confirmations"}
+
+AE -- "Instant (Lightning/Nano/Dash)" --> AF1["Instant Confirmation"]
+AE -- "0-conf enabled" --> AF2["Zero-Conf Accept"]
+AE -- "Meets threshold" --> AF3["Confirmed"]
+AE -- "Below threshold" --> AG["Pending: Continue Monitoring"]
+AE -- "No match" --> AH["No Match: Continue Scanning"]
+
+AF1 --> AF
+AF2 --> AF
+AF3 --> AF
+
+AF["Mark as Paid/Complete"]
 AG --> AI
 AH --> W
-AI --> AJ["Generate Receipt (PDF/CSV Export), Archive Request if Complete"]
+
+AF --> AI["Update UI:<br/>Instant feedback via WebSocket"]
+AI --> AJ["Post-Payment Actions:<br/>• Generate receipt (PDF)<br/>• CSV export<br/>• Archive request"]
 AJ --> AK["Update Dashboard: Archive Section"]
 
-%% End or Repeat
-AK --> AL["Check for Additional Requests or User Actions"]
+%% Loop or Idle
+AK --> AL{"More Open Requests?"}
 AL -- Yes --> W
-AL -- No --> AA["Idle / Await New Request or User Action (e.g., View Details, Backup JSON, Team Invite)"]
-AA --> P
-AA --> L
-AA --> K
+AL -- No --> AA["Idle State"]
+
+AA --> AA1["Await User Action:<br/>• New request<br/>• View details/history<br/>• Backup data<br/>• Team invite<br/>• Settings change"]
+
+AA1 --> P
+AA1 --> L
+AA1 --> K
 ```
 
 ---
 
-### **Explanation:**
+## Module Details
 
-1. **Initialization:**  
-   - The app begins by loading the `index.html` file, followed by configuration, assets, and language files.
-   - It then initializes the necessary JS libraries and crypto utilities.
+### Crypto Utils Layer (Pure JavaScript)
 
-2. **Core Modules:**  
-   - The core modules for payment processing, blockchain monitoring, and socket/polling are initialized.
+```mermaid
+flowchart LR
+subgraph "crypto_utils.js"
+    CU1["secp256k1<br/>Key Operations"]
+    CU2["Hash Functions<br/>SHA256, RIPEMD160,<br/>Keccak256"]
+    CU3["Address Encoding<br/>Base58, Bech32,<br/>CashAddr, Kaspa Bech32"]
+    CU4["WIF Encoding"]
+end
 
-3. **Payment Request Flow:**  
-   - The user submits a payment request, triggering the system to scan for open requests and retrieve the next available one.
+subgraph "bip39_utils.js"
+    BU1["Mnemonic<br/>Generation/Validation"]
+    BU2["Seed Derivation<br/>PBKDF2"]
+    BU3["BIP32 HD Derivation<br/>m/44'/m/84' paths"]
+    BU4["Extended Keys<br/>xpub/zpub/kpub"]
+end
 
-4. **Transaction Data Retrieval:**  
-   - Transaction data is fetched via an API or RPC to process the request.
+CU1 --> BU3
+CU2 --> BU2
+CU3 --> BU4
+```
 
-5. **Processing Transaction:**  
-   - The app displays transaction information, matches it with the request, and compares amounts.
+### Supported Derivation Paths
 
-6. **Transaction Outcome:**  
-   - If the amounts match, the transaction is completed and the UI is updated. If not, the system continues scanning.
+| Currency | Path | Extended Key | Address Format |
+|----------|------|--------------|----------------|
+| Bitcoin SegWit | m/84'/0'/0'/0/ | zpub | bc1q... |
+| Bitcoin Legacy | m/44'/0'/0'/0/ | xpub | 1... |
+| Litecoin SegWit | m/84'/2'/0'/0/ | zpub | ltc1q... |
+| Litecoin Legacy | m/44'/2'/0'/0/ | Ltub | L... |
+| Ethereum (+L2) | m/44'/60'/0'/0/ | xpub | 0x... |
+| Kaspa | m/44'/111111'/0'/0/ | kpub | kaspa:q... |
+| Dogecoin | m/44'/3'/0'/0/ | dgub | D... |
+| Dash | m/44'/5'/0'/0/ | xpub | X... |
+| Bitcoin Cash | m/44'/145'/0'/0/ | xpub | bitcoincash:q... |
 
-7. **Cycle or Idle:**  
-   - The system checks for more requests. If there are none, it waits for new requests.
+### Monitoring Methods by Currency
+
+| Currency | Primary Method | Fallback | Node Support |
+|----------|---------------|----------|--------------|
+| Bitcoin | WebSocket (mempool.space) | BlockCypher polling | Electrum |
+| Lightning | LND/LNbits/CLNRest API | — | Direct connect |
+| Ethereum | WebSocket (Alchemy) | Polling (Infura) | Custom RPC |
+| L2 (Base/Arb/Poly) | Alchemy Enhanced API | Standard RPC | Custom RPC |
+| Monero | View key scanning | — | Remote node, LWS |
+| Kaspa | REST API polling | — | — |
+| Litecoin | WebSocket | Polling | Electrum |
+| Nano | WebSocket | Polling | — |
 
 ---
 
-This flowchart helps visualize the core workflow of the web application, optimized for transaction processing and blockchain monitoring.
+## Explanation
+
+### 1. Initialization
+- Loads HTML, config, assets, and language files
+- Initializes pure JavaScript crypto libraries (no WASM dependencies)
+- Checks PIN/authentication before showing admin features
+
+### 2. Core Modules
+- **Currency Management:** Add addresses manually, from seed, or extended keys
+- **Payment Processing:** Create requests with fiat-pegged amounts
+- **Blockchain Monitoring:** Real-time transaction detection
+- **Settings:** Confirmations, API keys, backup, permissions
+
+### 3. Address Management
+- Supports multiple input methods per currency
+- Special handling for Monero (view keys), Lightning (node connections), and Kaspa (kpub)
+- Addresses stored locally with drag-drop priority ordering
+
+### 4. Payment Request Flow
+- Currency-specific URI generation (bitcoin:, lightning:, kaspa:, etc.)
+- Real-time fiat conversion with rate caching
+- QR code generation with optional NFC/Boltcard for Lightning
+
+### 5. Transaction Monitoring
+- WebSocket for instant notifications (preferred)
+- Polling fallback for reliability
+- Personal node connections for privacy
+- View key scanning for Monero privacy preservation
+
+### 6. Transaction Matching
+- Compares received amount against request
+- Fetches historical rates for fiat accuracy
+- Configurable confirmation thresholds (0-conf to 6+)
+- Instant confirmation for Lightning, Nano, Dash InstantSend
+
+### 7. Post-Payment
+- Receipt generation (PDF/shareable)
+- CSV export for accounting
+- Archive management
+- Status persists in local storage
+
+---
+
+This flowchart visualizes the complete Bitrequest workflow from initialization through payment completion, highlighting the pure JavaScript architecture and multi-currency support.
