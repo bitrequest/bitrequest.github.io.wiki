@@ -1,160 +1,410 @@
 # Bitrequest: Accept crypto anywhere
 
-Over a decade after the creation of bitcoin there are still very few places accepting cryptocurrencies.  
+Over a decade after the creation of Bitcoin there are still very few places accepting cryptocurrencies.  
 Nobody accepts crypto, because nobody pays with crypto. Nobody pays with crypto, because nobody accepts crypto.  
 This is known as the chicken and egg problem.
-The few places that accept cryptocurrencies often don't offer a very user friendly experience.  
-Bitrequest's goal is to take the egg out of the equation, by making the process of accepting cryptocurrencies as easy and user friendly as possible.
+
+The few places that accept cryptocurrencies often don't offer a very user-friendly experience.  
+Bitrequest's goal is to take the egg out of the equation, by making the process of accepting cryptocurrencies as easy and user-friendly as possible.
+
+---
 
 ## 1. About
 
 Bitrequest is an application for accepting cryptocurrencies.  
 The application generates payment requests which can be used as:
 
-* Point of sale  
-* Shared with whatsapp, sms, email etc.
+* Point of Sale  
+* Shared with WhatsApp, SMS, email, etc.
 * E-commerce checkouts
 
-Cryptocurrencies currently supported are:
-Bitcoin, Litecoin, Dogecoin, Dash, Monero, Nano, Nimiq, Kaspa, Bitcoin-cash, Ethereum, Erc20-tokens, and Lightning Network (via BTC, with LND/LNbits/Boltcard support).
+### Supported Cryptocurrencies
 
-Bitrequest was build as a non profit project by [XpressZo](https://www.xpresszo.com/) with the goal for wider crypto adoption.  
- [Donations](https://www.bitrequest.io/donate/) are welcome.  
+| Currency | Address Formats | Special Features |
+|----------|-----------------|------------------|
+| Bitcoin | Legacy (1...), SegWit (bc1q...) | xpub/zpub derivation |
+| Lightning | BOLT11 invoices | LND, LNbits, Core Lightning REST, LNURL, Boltcard/NFC |
+| Litecoin | Legacy (L...), SegWit (ltc1q...) | Ltub derivation |
+| Ethereum | EIP-55 checksum (0x...) | ERC-20 tokens |
+| Ethereum L2 | Same as ETH | Base, Arbitrum One, Polygon PoS, BSC |
+| Monero | Standard & subaddresses | View key scanning, stealth addresses |
+| Kaspa | kaspa:q... (40-bit bech32) | kpub derivation |
+| Bitcoin Cash | CashAddr (bitcoincash:q...) | — |
+| Dogecoin | Legacy (D...) | dgub derivation |
+| Dash | Legacy (X...) | InstantSend support |
+| Nano | nano_... | Instant, feeless |
+| Nimiq | NQ... | Browser-native |
+
+Bitrequest was built as a non-profit project by [XpressZo](https://www.xpresszo.com/) with the goal of wider crypto adoption.  
+[Donations](https://www.bitrequest.io/donate/) are welcome.  
 
 ### Goals
 * Wider crypto adoption
-* Improving and maintaining bitrequest  
+* Improving and maintaining Bitrequest  
 
-## 2. Payment requests
+---
+
+## 2. Payment Requests
 
 Payment requests (bitrequests) consist of:
 
 * Cryptocurrency address input
 * Amount input (in fiat or crypto)
 * URI (Uniform Resource Identifier)
-* QR-code (Encoded URI)
+* QR-code (encoded URI)
 
-Amounts in fiat are converted to the equivalent in crypto in real time.  
-The QR-code is an encoded URI consisting of app-protocol, address and amount and can be scanned by most crypto wallet apps. Opening the URI or scanning the QR-code with a crypto wallet will autofill the wallets send dialog with the corresponding address and amount (if supported). Supports Lightning invoices (Bolt11/LNURL) and NFC/Boltcard taps.
+Amounts in fiat are converted to the equivalent in crypto in real-time.  
+The QR-code is an encoded URI consisting of app-protocol, address, and amount and can be scanned by most crypto wallet apps. Opening the URI or scanning the QR-code with a crypto wallet will autofill the wallet's send dialog with the corresponding address and amount (if supported).
 
-## 3. Request feedback (notifications)
-When the QR-code is visible, a websocket connection is opened in the background that listens for incoming transactions on the request address. When incoming transactions are detected, the request status will change to 'paid' or 'pending', depending on the number of selected confirmations. This will make it clear for Point of Sale requests when a payment is received as the request dialog shows instant feedback. Monitoring uses WebSockets/polling from explorers/nodes, with zero-conf and instant-lock support.
+### Supported URI Schemes
 
-## 4. Sharing requests
-Each request has a unique URL which can be shared with whatsapp, sms, email etc.  
-Bitrequest has a build in share function which opens your device 'share' dialog and automatically shortens the URL (optional). Requests include metadata e.g. title, description (Bip21).
+| Currency | URI Scheme | Example |
+|----------|------------|---------|
+| Bitcoin | `bitcoin:` | `bitcoin:bc1q...?amount=0.001` |
+| Lightning | `lightning:` | `lightning:lnbc...` |
+| Ethereum | `ethereum:` | `ethereum:0x...?value=1e18` |
+| Monero | `monero:` | `monero:4...?tx_amount=0.1` |
+| Kaspa | `kaspa:` | `kaspa:qp...?amount=100` |
+| Litecoin | `litecoin:` | `litecoin:ltc1q...?amount=0.5` |
 
-## 5. Crypto addresses
-Addresses can be added;
+Supports Lightning invoices (BOLT11/LNURL) and NFC/Boltcard taps.
 
-* Manually (with QR scanning)
-* Derived from Bip39 12-word secret phrase
-* Derived from Bip32 Xpub
+---
+
+## 3. Request Feedback (Notifications)
+
+When the QR-code is visible, a WebSocket connection is opened in the background that listens for incoming transactions on the request address. When incoming transactions are detected, the request status changes to 'paid' or 'pending', depending on the number of selected confirmations.
+
+### Monitoring Methods
+
+| Method | Used For | Providers |
+|--------|----------|-----------|
+| WebSocket | Real-time notifications | BlockCypher, mempool.space |
+| Polling | Fallback monitoring | Various block explorers |
+| Node RPC | Direct scanning | Electrum, personal nodes |
+| View key scanning | Monero privacy | Remote nodes, LWS |
+
+Supports zero-conf and InstantSend for instant feedback on small payments.
+
+---
+
+## 4. Sharing Requests
+
+Each request has a unique URL which can be shared with WhatsApp, SMS, email, etc.  
+Bitrequest has a built-in share function which opens your device's share dialog and automatically shortens the URL (optional).
+
+Requests include metadata:
+* Title and description (BIP21)
+* Fiat amount and currency
+* Timestamp for rate locking
+
+---
+
+## 5. Crypto Addresses
+
+Addresses can be added:
+
+* **Manually** — With QR scanning support
+* **BIP39 seed phrase** — 12/15/18/21/24 word mnemonics
+* **Extended public keys** — xpub, zpub, Ltub, dgub, kpub
+
+### HD Wallet Derivation Paths
+
+| Currency | Path | Extended Key |
+|----------|------|--------------|
+| Bitcoin SegWit | m/84'/0'/0'/0/ | zpub |
+| Bitcoin Legacy | m/44'/0'/0'/0/ | xpub |
+| Litecoin SegWit | m/84'/2'/0'/0/ | zpub |
+| Litecoin Legacy | m/44'/2'/0'/0/ | Ltub |
+| Ethereum | m/44'/60'/0'/0/ | xpub |
+| Kaspa | m/44'/111111'/0'/0/ | kpub |
+| Dogecoin | m/44'/3'/0'/0/ | dgub |
+| Dash | m/44'/5'/0'/0/ | xpub |
+| Bitcoin Cash | m/44'/145'/0'/0/ | xpub |
 
 Multiple addresses can be added per cryptocurrency.  
-Priority can be set by dragging addresses higher to the top or you can select randomly. Supports viewkeys for Monero privacy and Lightning nodes (LND/LNbits) with proxies.
+Priority can be set by dragging addresses or selecting randomly for enhanced privacy.
 
-## 6. Request overview and status
-Bitrequest saves all shared and received requests and monitors its status by scanning the blockchain. Features include transaction history, receipts (PDF/shareable), archiving/unarchiving, and filtering by address/status.
+### Special Address Features
+
+* **Monero** — View keys for scanning incoming transactions without spend capability
+* **Lightning** — LND/LNbits/Core Lightning REST node connections with invoice generation
+* **Kaspa** — Native kpub support with 40-bit bech32 checksum addresses
+
+---
+
+## 6. Request Overview and Status
+
+Bitrequest saves all shared and received requests and monitors their status by scanning the blockchain.
+
+Features include:
+* Transaction history with confirmations
+* Receipts (PDF/shareable)
+* Archive/unarchive functionality
+* Filtering by address, status, or date range
+* CSV export for accounting
+
+---
 
 ## 7. Settings
 
-### 7.1 Account name
-Set your name or company name. A recipient of your request will see this name on his request.
+### 7.1 Account Name
+Set your name or company name. Recipients will see this name on their request.
 
-### 7.2 Contact form
-When bitrequest is integrated in a webshop, this form can be used to provide billing / shipping information.
+### 7.2 Contact Form
+When Bitrequest is integrated in a webshop, this form can be used to provide billing/shipping information.
 
-### 7.3 Local fiat currency
-Set your countries local currency or one of 170 world currencies.
+### 7.3 Local Fiat Currency
+Set your country's local currency or one of 170+ world currencies.
 
-### 7.4 Cryptocurrency price API
-Choose where bitrequest gets it's crypto Exchange rates from:
+### 7.4 Cryptocurrency Price API
+Choose where Bitrequest gets its crypto exchange rates from:
 
-* [Coinmarketcap](https://coinmarketcap.com) (default)
-* [Coinpaprika](https://coinpaprika.com)
-* [Coingecko](https://www.coingecko.com)
+* [CoinMarketCap](https://coinmarketcap.com) (default)
+* [CoinPaprika](https://coinpaprika.com)
+* [CoinGecko](https://www.coingecko.com)
 
-### 7.5 Fiat price API
-Choose where bitrequest gets it's fiat Exchange rates from:
+Automatic fallback between providers if one fails.
+
+### 7.5 Fiat Price API
+Choose where Bitrequest gets its fiat exchange rates from:
 
 * [Fixer](https://fixer.io) (default)
-* [Coingecko](https://www.coingecko.com)
-* [Exchangeratesapi](https://exchangeratesapi.io)
+* [CoinGecko](https://www.coingecko.com)
+* [ExchangeRatesAPI](https://exchangeratesapi.io)
 * [Currencylayer](https://currencylayer.com)
 
-### 7.6 Url shortener
-When sharing a request, request urls get shortened by default:
+### 7.6 URL Shortener
+When sharing a request, URLs can be shortened:
 
-* [Firebase](https://firebase.google.com) (default)
+* [Firebase Dynamic Links](https://firebase.google.com) (default)
 * [Bitly](https://bitly.com)
-* Bitrequest's build in url-shortener
+* Bitrequest's built-in URL shortener
+* Or disable URL shortening
 
-Or turn off url shortening. Please take a look at Bitrequest's [Privacy policy](https://github.com/bitrequest/bitrequest.github.io/wiki/Privacy-Disclaimer#url-shorteners).
+See Bitrequest's [Privacy Policy](https://github.com/bitrequest/bitrequest.github.io/wiki/Privacy-Disclaimer#url-shorteners).
 
 ### 7.7 Backup
-Bitrequest saves all your data on your device. When you clear your device storage all data will be lost.
-Bitrequest gives frequent reminders to backup your data. This can be done by downloading a backup file (json format) or by logging in with your google account. Backups wil be done to your google drive account on every change made in your app. Please take a look at Bitrequest's [Privacy policy](https://github.com/bitrequest/bitrequest.github.io/wiki/Privacy-Disclaimer#backups-with-google-drive).
+Bitrequest saves all data on your device. Clearing device storage will lose all data.
+
+Backup options:
+* **JSON file download** — Manual backup
+* **Google Drive sync** — Automatic backup on every change
+
+See Bitrequest's [Privacy Policy](https://github.com/bitrequest/bitrequest.github.io/wiki/Privacy-Disclaimer#backups-with-google-drive).
 
 ### 7.8 Restore from Backup
-Restore your data from a previous backup or import your data from a different device.
+Restore data from a previous backup or import from a different device.
 
 ### 7.9 Security
-Someone with access to your device could potentially change your stored addresses or look into request details. You can prevent this by entering a pinlock in the app settings. The app will ask for a pincode when entering your admin area. Supports view-only (cashier) mode.
 
-### 7.10 API keys
-Enter your API keys here. By default bitrequest's api keys are used. These are all free API keys which can reach their limits if bitrequest get's used a lot. Bitrequest will stop working properly. By providing your own api keys limits are reduced to your own usage.
+| Mode | Access Level |
+|------|--------------|
+| Admin | Full access with PIN |
+| Cashier | View-only, create requests only |
 
-## 8. Technical details
+PIN protection prevents unauthorized address changes or viewing sensitive request details.
 
-Bitrequest is a Progressive web application (PWA).  
-98% of the code runs in the client (webbrowser).  
-Programming language is javascript / jquery.  
-The source code is 100% open-source and can be downloaded from [github](https://github.com/bitrequest/bitrequest.github.io).  
-When downloaded it can run on your desktop by double clicking index.html
+### 7.10 API Keys
+Enter your own API keys for dedicated quotas. By default, Bitrequest's shared API keys are used, which may reach limits under heavy usage.
 
-### 8.1 API Proxy
-There's a small amount of php for caching / proxying api calls which has to run on a server: [https://github.com/bitrequest/bitrequest.github.io/tree/master/proxy](https://github.com/bitrequest/bitrequest.github.io/tree/master/proxy).  
-API calls are proxied by default through [app.bitrequest.io](https://app.bitrequest.io). This enables out-of-the-box usage without personal API keys.  
-For self-hosting, configure the host in [config.js](https://github.com/bitrequest/bitrequest.github.io/blob/6d61d53dc1220cef7be34b9ea296e9e9c4b39199/assets_js_lib_global_queries.js#L14) and provide your own keys.  
-Proxies handle multi-API fallbacks, TOR support, and caching to reduce rate limits.  
-API keys can also be entered in the [apps setting page](https://bitrequest.github.io/?p=settings&cl=apikeys). Using your own API keys gives you more control and prevents API limits being reached if the app gets used by lots of people.
+---
 
-### 8.2 API keys
-All API keys are configured in the [config file](https://github.com/bitrequest/bitrequest.github.io/blob/master/proxy/config.php) and run on the official online webapp: [app.bitrequest.io](https://app.bitrequest.io).  
-They are left blank in the github repository to prevent them from being used for other applications than bitrequest. Users can enter personal keys in app settings for dedicated quotas.
+## 8. Technical Details
 
-### 8.3 Get historical exchange rates
-Bitrequest fetches historical fiat/crypto rates (e.g., via CoinGecko, CoinPaprika) to verify payments match original fiat amounts, accounting for volatility. Rates are cached client-side for efficiency.
+Bitrequest is a Progressive Web Application (PWA).  
+~98% of the code runs client-side in the browser.  
+Programming language: JavaScript (vanilla JS, minimal jQuery).  
+The source code is 100% open-source: [GitHub](https://github.com/bitrequest/bitrequest.github.io).
 
-### 8.4 Connect to a (remote) node
-Connect to remote/local nodes (e.g., Electrum for BTC, Infura for ETH, for direct transaction scanning. Supports Lightning nodes (LND, LNbits) via proxies, with LNURL and Boltcard integration for NFC payments.
+### 8.1 Architecture
 
-## 9. Coin settings
+```
+┌─────────────────────────────────────────────────────────┐
+│                    Client (Browser/PWA)                  │
+├─────────────────────────────────────────────────────────┤
+│  UI Layer          │  Crypto Layer      │  Data Layer   │
+│  - Request forms   │  - BIP39/BIP32     │  - IndexedDB  │
+│  - QR generation   │  - Address gen     │  - LocalStorage│
+│  - Status display  │  - Tx scanning     │  - Google Drive│
+└────────┬───────────┴─────────┬──────────┴───────┬───────┘
+         │                     │                  │
+         ▼                     ▼                  ▼
+┌─────────────────┐  ┌─────────────────┐  ┌──────────────┐
+│   API Proxy     │  │  Block Explorers │  │ Personal     │
+│ app.bitrequest  │  │  WebSocket APIs  │  │ Nodes        │
+└─────────────────┘  └─────────────────┘  └──────────────┘
+```
 
-### 9.1 Confirmations
-For Proof of work coins like Bitcoin, you can set a minimum of confirmations before a request's status gets confirmed to 'paid'. This is more secure for larger payments. For smaller payments like coffee, you might consider going for 0 confirmations, which will give you instant confirmations with a small risk for double spends. Monitoring via WebSockets/polling from explorers like BlockCypher or mempool.space.
+### 8.2 Pure JavaScript Crypto Implementations
 
-### 9.2 Connect to a (remote) node
-In currency settings you can enter the address of your remote or local node. Transactions will be scanned by your own node instead of public API's. Supports L2 (Arbitrum, Polygon, BNB) and Lightning nodes.
+Bitrequest implements complex cryptographic protocols in pure JavaScript to maintain a minimal footprint (~877KB zipped total):
 
-## 10. General features
+| Implementation | Description | Replaces |
+|----------------|-------------|----------|
+| **BIP39/BIP32** | HD wallet derivation, mnemonic handling | bitcoinjs-lib (~200KB) |
+| **secp256k1** | Elliptic curve operations, key derivation | elliptic.js (~100KB) |
+| **Monero Crypto** | Ed25519, view key scanning, stealth addresses | monero-javascript (~7MB) |
+| **Kaspa Bech32** | 40-bit checksum variant, kpub encoding | kaspa-wasm (~7MB) |
+| **Keccak256** | Ethereum address derivation | js-sha3 (~15KB) |
+| **CashAddr** | Bitcoin Cash address encoding | — |
 
-### 10.1 Get historical exchange rates
-When a request is sent to someone in fiat currency, the time between sending and the time of payment has most probably passed significantly enough for substantial price fluctuations, considering the volatile nature of crypto markets.  
-To check if an incoming payment matches the initial fiat amount, bitrequest uses external API's to lookup the historical exchange-rate during the time the payment was sent and checks if the amount received in fiat during that time matches the original request amount. 
+### 8.3 Standalone Libraries
 
-### 10.2. Webshop integration
-Bitrequest can also be used as a checkout for e-commerce websites.  
-Documentation and resources can be found here: [https://github.com/bitrequest/webshop-integration](https://github.com/bitrequest/bitrequest.github.io/wiki/Webshop-integration).  
-A working demo can be found here: [https://www.bitrequest.io/brewery/](https://www.bitrequest.io/brewery/). Supports multi-chain, Lightning, and real-time status updates.
+These implementations are available as standalone libraries for other projects:
 
-## 11. Native apps (IOS and Android)
-Bitrequest is available for IOS in the [appstore](https://itunes.apple.com/us/app/bitrequest/id1484815377?ls=1&mt=8) and for android on [google play](https://play.google.com/store/apps/details?id=io.bitrequest.app).  
-These 'native apps' are 'wrappers' for the PWA (Progressive Web Application) [bitrequest.github.io](https://bitrequest.github.io) and facilitate a more uniform workflow since web applications are heavily dependent on the type of webbrowser.
+| Library | Description | Link |
+|---------|-------------|------|
+| **bip39-utils-js** | BIP39/BIP32 HD wallet utilities | [GitHub](https://github.com/bitrequest/bip39-utils-js) |
+| **crypto-utils-js** | Low-level crypto (secp256k1, hashing, encoding) | [GitHub](https://github.com/bitrequest/crypto-utils-js) |
+| **xmr-utils-js** | Monero cryptographic utilities | [GitHub](https://github.com/bitrequest/xmr-utils-js) |
 
-## 12. Privacy / Disclaimer
+### 8.4 API Proxy
+
+A small PHP proxy handles caching and API calls: [proxy source](https://github.com/bitrequest/bitrequest.github.io/tree/master/proxy).
+
+API calls are proxied through [app.bitrequest.io](https://app.bitrequest.io) by default, enabling out-of-the-box usage without personal API keys.
+
+**For self-hosting:**
+1. Configure host in [config.js](https://github.com/bitrequest/bitrequest.github.io/blob/master/assets_js_lib_global_queries.js)
+2. Provide your own API keys in [config.php](https://github.com/bitrequest/bitrequest.github.io/blob/master/proxy/config.php)
+
+Proxy features:
+* Multi-API fallbacks
+* TOR support
+* Response caching to reduce rate limits
+
+### 8.5 API Keys
+
+All API keys in the GitHub repository are left blank to prevent misuse. Users can:
+* Use Bitrequest's shared keys (default, may hit rate limits)
+* Enter personal keys in [app settings](https://bitrequest.github.io/?p=settings&cl=apikeys)
+
+---
+
+## 9. Node Connections
+
+Connect to remote or local nodes for direct transaction scanning and enhanced privacy.
+
+### Supported Node Types
+
+| Currency | Node Type | Protocol |
+|----------|-----------|----------|
+| Bitcoin/Litecoin | Electrum | TCP/SSL |
+| Ethereum | JSON-RPC | HTTP/WebSocket |
+| Ethereum L2 | JSON-RPC | HTTP/WebSocket |
+| Monero | Remote Node / LWS | HTTP |
+| Lightning | LND | REST API |
+| Lightning | LNbits | REST API |
+| Lightning | Core Lightning | REST API (CLNRest) |
+
+### Lightning Configuration
+
+| Feature | LND | LNbits | Core Lightning |
+|---------|-----|--------|----------------|
+| Invoice generation | ✓ | ✓ | ✓ |
+| Payment monitoring | ✓ | ✓ | ✓ |
+| LNURL support | ✓ | ✓ | ✓ |
+| Boltcard/NFC | ✓ | ✓ | — |
+
+### Ethereum RPC Providers
+
+* [Infura](https://infura.io)
+* [Alchemy](https://alchemy.com) — Includes enhanced APIs for L2 networks
+* Custom RPC endpoints
+
+---
+
+## 10. Coin Settings
+
+### 10.1 Confirmations
+
+For Proof-of-Work coins, set minimum confirmations before status changes to 'paid':
+
+| Risk Level | Confirmations | Use Case |
+|------------|---------------|----------|
+| High risk | 0 (zero-conf) | Coffee, small items |
+| Medium | 1-2 | Standard purchases |
+| Low risk | 3-6 | Large payments |
+
+Dash InstantSend and Nano provide instant finality without confirmation wait.
+
+### 10.2 Monero View Keys
+
+Monero requires a private view key to scan for incoming transactions while maintaining sender privacy. Bitrequest scans:
+* Standard addresses
+* Subaddresses
+* With view tag optimization for faster scanning
+
+### 10.3 Kaspa Configuration
+
+Kaspa uses a unique address format:
+* **Derivation path:** m/44'/111111'/0'/0/
+* **Extended keys:** kpub (0x038f332e) / kprv (0x038f2ef4)
+* **Address format:** kaspa:q... (67 characters)
+* **Checksum:** 8-character (40-bit) vs Bitcoin's 6-character
+
+Compatible with KasWare and Kaspium wallets.
+
+---
+
+## 11. General Features
+
+### 11.1 Historical Exchange Rates
+
+When a request is sent in fiat currency, time passes between sending and payment. Due to crypto volatility, Bitrequest:
+
+1. Records the exchange rate at request creation
+2. Fetches the rate at payment time via CoinGecko/CoinPaprika historical APIs
+3. Compares received amount against original fiat value
+4. Displays any over/underpayment
+
+Rates are cached client-side for efficiency.
+
+### 11.2 Webshop Integration
+
+Bitrequest can be used as a checkout for e-commerce websites.
+
+* **Documentation:** [Webshop Integration Wiki](https://github.com/bitrequest/bitrequest.github.io/wiki/Webshop-integration)
+* **Demo:** [bitrequest.io/brewery](https://www.bitrequest.io/brewery/)
+
+Features:
+* Multi-chain support
+* Lightning payments
+* Real-time status callbacks
+* Customizable UI
+
+---
+
+## 12. Native Apps (iOS and Android)
+
+Bitrequest is available on:
+* **iOS:** [App Store](https://apps.apple.com/app/id1484815377)
+* **Android:** [Google Play](https://play.google.com/store/apps/details?id=io.bitrequest.app)
+
+These native apps are wrappers for the PWA [bitrequest.github.io](https://bitrequest.github.io), providing:
+* Consistent experience across browsers
+* Push notifications
+* Native sharing
+* App store discoverability
+
+---
+
+## 13. Test Suites
+
+Interactive test suites for verifying crypto implementations:
+
+* **[BIP39 Utils Tests](https://bitrequest.github.io/unit_tests_bip39_utils.html)** — HD wallet derivation, xpub/kpub generation
+* **[Crypto Utils Tests](https://bitrequest.github.io/unit_tests_crypto_utils.html)** — Address generation, hashing, encoding
+
+---
+
+## 14. Privacy / Disclaimer
+
 [Privacy / Disclaimer](https://github.com/bitrequest/bitrequest.github.io/wiki/Privacy/)
 
-## 13. Terms and conditions
-[Terms and conditions](https://github.com/bitrequest/bitrequest.github.io/wiki/Terms-and-conditions/)
+---
+
+## 15. Terms and Conditions
+
+[Terms and Conditions](https://github.com/bitrequest/bitrequest.github.io/wiki/Terms-and-conditions/)
