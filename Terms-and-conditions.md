@@ -1,7 +1,3 @@
-# Terms and Conditions
-
-**Last Updated:** January 2025
-
 Please read these Terms and Conditions ("Terms") carefully before using Bitrequest. By accessing or using Bitrequest, you agree to be bound by these Terms. If you do not agree to these Terms, do not use Bitrequest.
 
 ---
