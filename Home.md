@@ -36,7 +36,7 @@ The application generates payment requests which can be used as:
 | Nimiq | NQ... | Browser-native |
 
 Bitrequest was built as a non-profit project by [XpressZo](https://www.xpresszo.com/) with the goal of wider crypto adoption.  
-[Donations](https://www.bitrequest.io/donate/) are welcome.  
+[Donations](https://www.bitrequest.io/?donate) are welcome.  
 
 ### Goals
 * Wider crypto adoption
