@@ -2,7 +2,7 @@
 
 This flowchart illustrates the Bitrequest web application architecture, focusing on blockchain payment monitoring, transaction matching, and real-time updates.
 
-```
+```mermaid
 flowchart TD
 %% Application Initialization
 A["Index.html Loaded"] --> B["Load Config, Assets, Language Files, & Local Storage Data"]
@@ -141,7 +141,7 @@ AA1 --> K
 
 ### Crypto Utils Layer (Pure JavaScript)
 
-```
+```mermaid
 flowchart LR
 subgraph "crypto_utils.js"
     CU1["secp256k1<br/>Key Operations"]
