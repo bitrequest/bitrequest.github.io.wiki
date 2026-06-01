@@ -23,7 +23,7 @@ The application generates payment requests which can be used as:
 | Currency | Address Formats | Special Features |
 |----------|-----------------|------------------|
 | Bitcoin | Legacy (1...), SegWit (bc1q...) | xpub/zpub derivation |
-| Lightning | BOLT11 invoices | LND, LNbits, Core Lightning REST, LNURL, Boltcard/NFC |
+| Lightning | BOLT11 invoices | LND, Core Lightning, LNbits, Spark, NWC, LNURL, Boltcard/NFC |
 | Litecoin | Legacy (L...), SegWit (ltc1q...) | Ltub derivation |
 | Ethereum | EIP-55 checksum (0x...) | ERC-20 tokens |
 | Ethereum L2 | Same as ETH | Base, Arbitrum One, Polygon PoS, BSC |
@@ -128,7 +128,7 @@ Priority can be set by dragging addresses or selecting randomly for enhanced pri
 ### Special Address Features
 
 * **Monero** — View keys for scanning incoming transactions without spend capability
-* **Lightning** — LND/LNbits/Core Lightning REST node connections with invoice generation
+* **Lightning** — LND / Core Lightning / LNbits / Spark / NWC node connections with invoice generation
 * **Kaspa** — Native kpub support with 40-bit bech32 checksum addresses
 
 ---
@@ -219,16 +219,16 @@ The source code is 100% open-source: [GitHub](https://github.com/bitrequest/bitr
 ### 8.1 Architecture
 
 ```
-┌─────────────────────────────────────────────────────────┐
-│                    Client (Browser/PWA)                  │
-├─────────────────────────────────────────────────────────┤
-│  UI Layer          │  Crypto Layer      │  Data Layer   │
-│  - Request forms   │  - BIP39/BIP32     │  - IndexedDB  │
-│  - QR generation   │  - Address gen     │  - LocalStorage│
-│  - Status display  │  - Tx scanning     │  - Google Drive│
-└────────┬───────────┴─────────┬──────────┴───────┬───────┘
-         │                     │                  │
-         ▼                     ▼                  ▼
+┌──────────────────────────────────────────────────────────────┐
+│                     Client (Browser/PWA)                       │
+├──────────────────────────────────────────────────────────────┤
+│  UI Layer          │  Crypto Layer      │  Data Layer         │
+│  - Request forms   │  - BIP39/BIP32     │  - localStorage     │
+│  - QR generation   │  - Address gen     │  - sessionStorage   │
+│  - Status display  │  - Tx scanning     │  - Google Drive     │
+└────────┬───────────┴─────────┬──────────┴──────────┬──────────┘
+         │                     │                     │
+         ▼                     ▼                     ▼
 ┌─────────────────┐  ┌─────────────────┐  ┌──────────────┐
 │   API Proxy     │  │  Block Explorers │  │ Personal     │
 │ app.bitrequest  │  │  WebSocket APIs  │  │ Nodes        │
@@ -265,7 +265,7 @@ A small PHP proxy handles caching and API calls: [proxy source](https://github.c
 API calls are proxied through [app.bitrequest.io](https://app.bitrequest.io) by default, enabling out-of-the-box usage without personal API keys.
 
 **For self-hosting:**
-1. Configure host in [config.js](https://github.com/bitrequest/bitrequest.github.io/blob/master/assets_js_lib_global_queries.js)
+1. Configure host in [global_queries.js](https://github.com/bitrequest/bitrequest.github.io/blob/master/assets/js/lib/global_queries.js)
 2. Provide your own API keys in [config.php](https://github.com/bitrequest/bitrequest.github.io/blob/master/proxy/config.php)
 
 Proxy features:
@@ -296,15 +296,17 @@ Connect to remote or local nodes for direct transaction scanning and enhanced pr
 | Lightning | LND | REST API |
 | Lightning | LNbits | REST API |
 | Lightning | Core Lightning | REST API (CLNRest) |
+| Lightning | Spark | Identity key (no host required) |
+| Lightning | NWC | Connection URI (no host required) |
 
 ### Lightning Configuration
 
-| Feature | LND | LNbits | Core Lightning |
-|---------|-----|--------|----------------|
-| Invoice generation | ✓ | ✓ | ✓ |
-| Payment monitoring | ✓ | ✓ | ✓ |
-| LNURL support | ✓ | ✓ | ✓ |
-| Boltcard/NFC | ✓ | ✓ | — |
+| Feature | LND | LNbits | Core Lightning | Spark | NWC |
+|---------|-----|--------|----------------|-------|-----|
+| Invoice generation | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Payment monitoring | ✓ | ✓ | ✓ | ✓ | ✓ |
+| LNURL support | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Boltcard/NFC | ✓ | ✓ | — | — | — |
 
 ### Ethereum RPC Providers
 
@@ -392,9 +394,9 @@ These native apps are wrappers for the PWA [bitrequest.github.io](https://bitreq
 
 Interactive test suites for verifying crypto implementations:
 
-* **[BIP39 Utils Tests](https://bitrequest.github.io/unit_tests_bip39_utils.html)** — HD wallet derivation, xpub/kpub generation
-* **[Crypto Utils Tests](https://bitrequest.github.io/unit_tests_crypto_utils.html)** — Address generation, hashing, encoding
-* **[XMR Utils Tests](https://bitrequest.github.io/unit_tests_xmr_utils.html)** — Address generation, Monero related cryptography
+* **[BIP39 Utils Tests](https://bitrequest.github.io/unit_tests/bip39_utils.html)** — HD wallet derivation, xpub/kpub generation
+* **[Crypto Utils Tests](https://bitrequest.github.io/unit_tests/crypto_utils.html)** — Address generation, hashing, encoding
+* **[XMR Utils Tests](https://bitrequest.github.io/unit_tests/xmr_utils.html)** — Address generation, Monero related cryptography
 
 ---
 
