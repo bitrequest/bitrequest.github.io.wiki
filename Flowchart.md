@@ -2,7 +2,7 @@
 
 This flowchart illustrates the Bitrequest web application architecture, focusing on blockchain payment monitoring, transaction matching, and real-time updates.
 
-```mermaid
+```
 flowchart TD
 %% Application Initialization
 A["Index.html Loaded"] --> B["Load Config, Assets, Language Files, & Local Storage Data"]
@@ -24,10 +24,10 @@ K --> E
 %% Currency/Address Management Flow
 F --> L["Add/Manage Addresses"]
 L --> L1["Manual Entry + QR Scan"]
-L --> L2["BIP39 Seed Derivation:<br/>12/15/18/21/24 words"]
+L --> L2["BIP39 Seed Derivation:<br/>12 words"]
 L --> L3["Extended Key Import:<br/>xpub, zpub, Ltub, dgub, kpub"]
 L --> L4["Monero View Key Import"]
-L --> L5["Lightning Node Connect:<br/>LND / LNbits / CLNRest"]
+L --> L5["Lightning Node Connect:<br/>LND / Core Lightning / LNbits / Spark / NWC"]
 
 L1 --> M["Save to Local Storage"]
 L2 --> M
@@ -75,7 +75,7 @@ T1 -- No --> T3["Standard URI:<br/>bitcoin:/ethereum:/kaspa:/etc."]
 T2 --> U
 T3 --> U
 
-U["Share Request:<br/>• Device share dialog<br/>• URL shortening (Firebase/Bitly)<br/>• Display QR for POS"]
+U["Share Request:<br/>• Device share dialog<br/>• URL shortening (built-in/Bitly)<br/>• Display QR for POS"]
 U --> V["Save Request to Local Storage"]
 V --> W["Dashboard: Requests Section"]
 
@@ -86,7 +86,7 @@ X --> X1{"Connection Type?"}
 X1 -- "WebSocket" --> X2["Real-time via:<br/>BlockCypher, mempool.space"]
 X1 -- "Polling" --> X3["Interval polling via<br/>block explorers"]
 X1 -- "Personal Node" --> X4["Direct RPC:<br/>Electrum, Infura, Alchemy"]
-X1 -- "Lightning Node" --> X5["Invoice status via:<br/>LND/LNbits/CLNRest API"]
+X1 -- "Lightning Node" --> X5["Invoice status via:<br/>LND / Core Lightning / LNbits / Spark / NWC API"]
 X1 -- "Monero Node" --> X6["View key scanning via:<br/>Remote node / LWS"]
 
 X2 --> Y
@@ -141,7 +141,7 @@ AA1 --> K
 
 ### Crypto Utils Layer (Pure JavaScript)
 
-```mermaid
+```
 flowchart LR
 subgraph "crypto_utils.js"
     CU1["secp256k1<br/>Key Operations"]
@@ -164,69 +164,76 @@ CU3 --> BU4
 
 ### Supported Derivation Paths
 
-| Currency | Path | Extended Key | Address Format |
-|----------|------|--------------|----------------|
-| Bitcoin SegWit | m/84'/0'/0'/0/ | zpub | bc1q... |
-| Bitcoin Legacy | m/44'/0'/0'/0/ | xpub | 1... |
-| Litecoin SegWit | m/84'/2'/0'/0/ | zpub | ltc1q... |
-| Litecoin Legacy | m/44'/2'/0'/0/ | Ltub | L... |
-| Ethereum (+L2) | m/44'/60'/0'/0/ | xpub | 0x... |
-| Kaspa | m/44'/111111'/0'/0/ | kpub | kaspa:q... |
-| Dogecoin | m/44'/3'/0'/0/ | dgub | D... |
-| Dash | m/44'/5'/0'/0/ | xpub | X... |
-| Bitcoin Cash | m/44'/145'/0'/0/ | xpub | bitcoincash:q... |
+| Currency        | Path                | Extended Key | Address Format   |
+| --------------- | ------------------- | ------------ | ---------------- |
+| Bitcoin SegWit  | m/84'/0'/0'/0/      | zpub         | bc1q...          |
+| Bitcoin Legacy  | m/44'/0'/0'/0/      | xpub         | 1...             |
+| Litecoin SegWit | m/84'/2'/0'/0/      | zpub         | ltc1q...         |
+| Litecoin Legacy | m/44'/2'/0'/0/      | Ltub         | L...             |
+| Ethereum (+L2)  | m/44'/60'/0'/0/     | xpub         | 0x...            |
+| Kaspa           | m/44'/111111'/0'/0/ | kpub         | kaspa:q...       |
+| Dogecoin        | m/44'/3'/0'/0/      | dgub         | D...             |
+| Dash            | m/44'/5'/0'/0/      | xpub         | X...             |
+| Bitcoin Cash    | m/44'/145'/0'/0/    | xpub         | bitcoincash:q... |
 
 ### Monitoring Methods by Currency
 
-| Currency | Primary Method | Fallback | Node Support |
-|----------|---------------|----------|--------------|
-| Bitcoin | WebSocket (mempool.space) | BlockCypher polling | Electrum |
-| Lightning | LND/LNbits/CLNRest API | — | Direct connect |
-| Ethereum | WebSocket (Alchemy) | Polling (Infura) | Custom RPC |
-| L2 (Base/Arb/Poly) | Alchemy Enhanced API | Standard RPC | Custom RPC |
-| Monero | View key scanning | — | Remote node, LWS |
-| Kaspa | REST API polling | — | — |
-| Litecoin | WebSocket | Polling | Electrum |
-| Nano | WebSocket | Polling | — |
+| Currency           | Primary Method            | Fallback            | Node Support     |
+| ------------------ | ------------------------- | ------------------- | ---------------- |
+| Bitcoin            | WebSocket (mempool.space) | BlockCypher polling | Electrum         |
+| Lightning          | LND / Core Lightning / LNbits / Spark / NWC | — | Direct connect   |
+| Ethereum           | WebSocket (Alchemy)       | Polling (Infura)    | Custom RPC       |
+| L2 (Base/Arb/Poly) | Alchemy Enhanced API      | Standard RPC        | Custom RPC       |
+| Monero             | View key scanning         | —                   | Remote node, LWS |
+| Kaspa              | REST API polling          | —                   | —                |
+| Litecoin           | WebSocket                 | Polling             | Electrum         |
+| Nano               | WebSocket                 | Polling             | —                |
 
 ---
 
 ## Explanation
 
 ### 1. Initialization
+
 - Loads HTML, config, assets, and language files
 - Initializes pure JavaScript crypto libraries (no WASM dependencies)
 - Checks PIN/authentication before showing admin features
 
 ### 2. Core Modules
+
 - **Currency Management:** Add addresses manually, from seed, or extended keys
 - **Payment Processing:** Create requests with fiat-pegged amounts
 - **Blockchain Monitoring:** Real-time transaction detection
 - **Settings:** Confirmations, API keys, backup, permissions
 
 ### 3. Address Management
+
 - Supports multiple input methods per currency
 - Special handling for Monero (view keys), Lightning (node connections), and Kaspa (kpub)
 - Addresses stored locally with drag-drop priority ordering
 
 ### 4. Payment Request Flow
+
 - Currency-specific URI generation (bitcoin:, lightning:, kaspa:, etc.)
 - Real-time fiat conversion with rate caching
 - QR code generation with optional NFC/Boltcard for Lightning
 
 ### 5. Transaction Monitoring
+
 - WebSocket for instant notifications (preferred)
 - Polling fallback for reliability
 - Personal node connections for privacy
 - View key scanning for Monero privacy preservation
 
 ### 6. Transaction Matching
+
 - Compares received amount against request
 - Fetches historical rates for fiat accuracy
 - Configurable confirmation thresholds (0-conf to 6+)
 - Instant confirmation for Lightning, Nano, Dash InstantSend
 
 ### 7. Post-Payment
+
 - Receipt generation (PDF/shareable)
 - CSV export for accounting
 - Archive management
