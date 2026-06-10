@@ -26,6 +26,8 @@ Please read these Terms and Conditions ("Terms") carefully before using Bitreque
 
 **"Funds"** — Any cryptocurrency or digital assets referenced, monitored, or transacted through addresses entered in Bitrequest.
 
+**"Payment Observer"** — Software that generates payment requests and verifies on public blockchain data that payments arrived, without holding, transmitting, processing, or having any access to funds. Bitrequest is a payment observer.
+
 ---
 
 ## 2. Nature of Service
@@ -37,11 +39,12 @@ Bitrequest is **non-custodial software**. This means:
 * Bitrequest does **not** execute, process, or transmit transactions on your behalf
 * Bitrequest **cannot** reverse, cancel, or modify any blockchain transaction
 
-### 2.2 Monitoring Tool Only
-Bitrequest is a **monitoring and payment request tool**. It:
+### 2.2 Payment Observer Only
+Bitrequest is a **payment observer**, not a payment processor. It is never in the money flow. Bitrequest:
 * Generates payment request information (addresses, amounts, QR codes)
 * Monitors blockchain addresses for incoming transactions
 * Displays transaction status from public blockchain data
+* Verifies that payments arrived; it does not execute, route, settle, or otherwise participate in them
 
 ### 2.3 No Money Transmission
 Bitrequest is **not** a money transmitter, payment processor, bank, or financial institution. We do not:
@@ -49,6 +52,8 @@ Bitrequest is **not** a money transmitter, payment processor, bank, or financial
 * Convert currencies
 * Provide exchange services
 * Custody any assets
+
+All payments settle directly between the payer and the recipient on the relevant blockchain network. Bitrequest only observes public blockchain data to verify that a payment occurred.
 
 ---
 
