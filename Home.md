@@ -12,6 +12,8 @@ Bitrequest's goal is to take the egg out of the equation, by making the process 
 ## 1. About
 
 Bitrequest is an application for accepting cryptocurrencies.  
+It is a **payment observer**, not a payment processor: payments go straight from the payer's wallet to yours, and the app only verifies on-chain that they arrived. Bitrequest is never in the money flow — nothing to custody, nothing to freeze, no one to ask permission.
+
 The application generates payment requests which can be used as:
 
 * Point of Sale  
@@ -74,6 +76,8 @@ Supports Lightning invoices (BOLT11/LNURL) and NFC/Boltcard taps.
 ## 3. Request Feedback (Notifications)
 
 When the QR-code is visible, a WebSocket connection is opened in the background that listens for incoming transactions on the request address. When incoming transactions are detected, the request status changes to 'paid' or 'pending', depending on the number of selected confirmations.
+
+This is the payment-observer machinery at work: Bitrequest watches the settlement layer and reports what it sees — it never touches the transaction itself.
 
 ### Monitoring Methods
 
