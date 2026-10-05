@@ -35,7 +35,7 @@ Please read these Terms and Conditions ("Terms") carefully before using Bitreque
 ### 2.1 Non-Custodial Software
 Bitrequest is **non-custodial software**. This means:
 * Bitrequest does **not** hold, store, or have access to your funds
-* Bitrequest does **not** have access to your private keys
+* The Developer does **not** have access to your private keys or seed phrase. If you create a seed phrase in the app, it is stored encrypted on your own device and is never transmitted to us
 * Bitrequest does **not** execute, process, or transmit transactions on your behalf
 * Bitrequest **cannot** reverse, cancel, or modify any blockchain transaction
 
@@ -69,7 +69,8 @@ You are **solely responsible** for:
 You are **solely responsible** for:
 * Securing your device and application data
 * Protecting your BIP39 seed phrases, private keys, and view keys
-* Maintaining secure backups of your data
+* Maintaining secure backups of your data, and keeping your written seed phrase safe (it is the only backup of your seed; app backups never contain it)
+* Keeping share links to backups, team invites and CSV exports private (anyone holding a link can open the file it points to)
 * Setting appropriate PIN protection
 * Safeguarding access credentials for connected nodes
 
@@ -106,6 +107,7 @@ By using Bitrequest, you acknowledge and accept that:
 * Personal nodes may be misconfigured or compromised
 * Lightning Network payments may fail due to routing issues or liquidity
 * Third-party services (URL shorteners, backup providers) may change or discontinue
+* Files shared through the payment proxy (team invites, backups, CSV exports) are stored encrypted for one week and then deleted. They may become unavailable earlier or be lost
 
 ---
 
