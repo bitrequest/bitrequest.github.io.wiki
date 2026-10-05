@@ -18,9 +18,10 @@ Bitrequest does not store any personal data on external servers.
 - Transaction data (value, date, hash, confirmations)
 - Request history and metadata
 - Settings and preferences
+- API keys you enter yourself
 - BIP39 seed phrase (if generated)*
 
-***The BIP39 seed phrase is generated and stored encrypted on your device using AES encryption. It is not accessible by third parties and never leaves your device unless you explicitly export a backup.**
+***The BIP39 seed phrase is generated and stored on your device, encrypted with AES under a key derived from your PIN. It is not accessible by third parties and never leaves your device. Backups never contain the seed phrase; your written seed phrase is the only backup of it.**
 
 ---
 
@@ -110,6 +111,19 @@ This allows Bitrequest to backup and restore using the appdata folder in Google 
 
 Alternatively, you can download manual JSON backups without using Google Drive.
 
+Backups are always encrypted: with your seed phrase if you have one, otherwise with a key derived from your PIN. They never contain your seed phrase or private keys. They do contain your payment history, receiving addresses, extended public keys and any API keys you configured, so keep backup files private.
+
+---
+
+## Shared Files and Team Invites
+
+Backups, team invites and CSV exports can optionally be shared through the payment proxy.
+
+- Shared files are stored encrypted on the proxy and deleted after one week
+- Shared backups use the same seed- or PIN-based encryption as local backups
+- Team invites and CSV exports are encrypted with key material carried in the app and the share link. This protects the cached file from casual inspection on the proxy, but anyone holding the share link can decrypt it. Treat a share link as the file itself.
+- A team invite contains your selected receiving addresses, extended public keys, and settings with the security mode set to cashier. It never contains your seed phrase, PIN or request history.
+
 ---
 
 ## URL Shorteners
@@ -156,6 +170,7 @@ By default, API calls are routed through `app.bitrequest.io` to:
 
 - Exchange rate requests (no personal data)
 - Blockchain queries (addresses only, no private keys)
+- Shared files you choose to send (team invites, CSV exports, shared backups), stored encrypted and deleted after one week
 
 ### Self-Hosting Option
 
@@ -177,6 +192,7 @@ Bitrequest supports routing API calls through TOR proxies for enhanced privacy. 
 | Block explorers    | Transaction monitoring   | Addresses only      |
 | URL shorteners     | Link sharing             | Request URLs        |
 | Google Drive       | Backup (opt-in)          | Encrypted app data  |
+| Bitrequest proxy   | Shared files (opt-in)    | Encrypted files, deleted after one week |
 | Personal nodes     | Direct blockchain access | Your choice         |
 
 ---
