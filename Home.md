@@ -71,6 +71,8 @@ The QR-code is an encoded URI consisting of app-protocol, address, and amount an
 
 Supports Lightning invoices (BOLT11/LNURL) and NFC/Boltcard taps.
 
+ERC-20 requests on Ethereum and the L2s use the token's actual decimals for that chain (for example USDT is 6 on Ethereum, Arbitrum, Base and Polygon but 18 on BSC), looked up before the QR is shown.
+
 ---
 
 ## 3. Request Feedback (Notifications)
@@ -83,8 +85,8 @@ This is the payment-observer machinery at work: Bitrequest watches the settlemen
 
 | Method | Used For | Providers |
 |--------|----------|-----------|
-| WebSocket | Real-time notifications | BlockCypher, mempool.space |
-| Polling | Fallback monitoring | Various block explorers |
+| WebSocket | Real-time notifications | BlockCypher, mempool.space, Alchemy (Ethereum and L2), Nano nodes |
+| Polling | Fallback monitoring, and primary method for Kaspa and Nimiq | Various block explorers |
 | Node RPC | Direct scanning | Electrum, personal nodes |
 | View key scanning | Monero privacy | Remote nodes, LWS |
 
@@ -161,6 +163,9 @@ When Bitrequest is integrated in a webshop, this form can be used to provide bil
 ### 7.3 Local Fiat Currency
 Set your country's local currency or one of 170+ world currencies.
 
+### 7.3b Language
+Choose from English, Dutch, French, Spanish, German, Chinese, Hindi and Japanese. New translations are welcome; see `docs/translate_prompt.md` in the repo.
+
 ### 7.4 Cryptocurrency Price API
 Choose where Bitrequest gets its crypto exchange rates from:
 
@@ -190,6 +195,8 @@ See Bitrequest's [Privacy Policy](https://github.com/bitrequest/bitrequest.githu
 ### 7.7 Backup
 Bitrequest saves all data on your device. Clearing device storage will lose all data.
 
+Backups are always encrypted (with your seed phrase if you have one, otherwise with a key derived from your PIN). The seed phrase itself is never included in a backup.
+
 Backup options:
 * **JSON file download** — Manual backup
 * **Google Drive sync** — Automatic backup on every change
@@ -197,7 +204,7 @@ Backup options:
 See Bitrequest's [Privacy Policy](https://github.com/bitrequest/bitrequest.github.io/wiki/Privacy-Disclaimer#backups-with-google-drive).
 
 ### 7.8 Restore from Backup
-Restore data from a previous backup or import from a different device.
+Restore data from a previous backup or import from a different device. Device-local settings (the encrypted seed, PIN and lock state) are never overwritten by an imported file.
 
 ### 7.9 Security
 
@@ -211,12 +218,37 @@ PIN protection prevents unauthorized address changes or viewing sensitive reques
 ### 7.10 API Keys
 Enter your own API keys for dedicated quotas. By default, Bitrequest's shared API keys are used, which may reach limits under heavy usage.
 
+### 7.11 Team Invite
+Set up a team member's device (a cashier, a second till, a colleague) in one step, without sharing your seed phrase or any way to spend your funds.
+
+An invite installs Bitrequest on the team member's device with:
+* Your selected receiving addresses
+* If you use a seed phrase: extended public keys (xpub, zpub, etc.) derived from it, so the device can generate fresh receiving addresses on its own
+* Your settings, with security mode set to **Cashier** (create requests only, no changes to addresses or settings)
+
+It never contains your seed phrase, your PIN, or your request history. Team members can receive payments to your addresses, but cannot access funds or change anything.
+
+**Sending an invite**
+1. Open Settings → Team invite (requires your PIN; if you use a seed phrase it must be verified first).
+2. Share the invite link (WhatsApp, SMS, email, etc.) or show the QR code for the team member to scan.
+3. The team member opens the link or scans the QR code and taps **Install**.
+
+The invite is stored encrypted on the payment proxy and deleted after one week. The install dialog shows how long the invitation is still valid. Anyone holding the link can install the invite, so treat it like the file itself and send it only to the person it is for.
+
+**Updating a team member**
+Send a new invite from the same account. The team member's device recognizes it and offers **Update** instead of **Install**, replacing the old public keys with your latest ones.
+
+**Good to know**
+* An invite can't be installed on the device that created it.
+* If a device already has a team installed from a different account, Bitrequest shows a warning before replacing its keys. The account name in an invite is chosen by the sender and can't be verified, so only install invites you expect.
+* Device-local settings on the receiving device, such as an existing PIN-encrypted seed, are never overwritten by an invite.
+
 ---
 
 ## 8. Technical Details
 
 Bitrequest is a Progressive Web Application (PWA).  
-~98% of the code runs client-side in the browser.  
+~92% of the code runs client-side in the browser.  
 Programming language: JavaScript (vanilla JS, minimal jQuery).  
 The source code is 100% open-source: [GitHub](https://github.com/bitrequest/bitrequest.github.io).
 
@@ -241,7 +273,7 @@ The source code is 100% open-source: [GitHub](https://github.com/bitrequest/bitr
 
 ### 8.2 Pure JavaScript Crypto Implementations
 
-Bitrequest implements complex cryptographic protocols in pure JavaScript to maintain a minimal footprint (~877KB zipped total):
+Bitrequest implements complex cryptographic protocols in pure JavaScript to maintain a minimal footprint (~919KB zipped total):
 
 | Implementation | Description | Replaces |
 |----------------|-------------|----------|
@@ -346,7 +378,7 @@ Monero requires a private view key to scan for incoming transactions while maint
 Kaspa uses a unique address format:
 * **Derivation path:** m/44'/111111'/0'/0/
 * **Extended keys:** kpub (0x038f332e) / kprv (0x038f2ef4)
-* **Address format:** kaspa:q... (67 characters)
+* **Address format:** kaspa:q... (67 characters for Schnorr/P2SH, 69 for ECDSA)
 * **Checksum:** 8-character (40-bit) vs Bitcoin's 6-character
 
 Compatible with KasWare and Kaspium wallets.
