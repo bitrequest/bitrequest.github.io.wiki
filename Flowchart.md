@@ -5,7 +5,7 @@ This flowchart illustrates the Bitrequest web application architecture, focusing
 ```mermaid
 flowchart TD
 %% Application Initialization
-A["Index.html Loaded"] --> B["Load Config, Assets, Language Files, & Local Storage Data"]
+A["Index.html Loaded"] --> B["Load Config, Assets, Active Language File, & Local Storage Data"]
 B --> C["Initialize JS Libraries:<br/>• sjcl.js (Crypto primitives)<br/>• crypto_utils.js (secp256k1, hashing, encoding)<br/>• bip39_utils.js (HD wallet derivation)"]
 C --> D["User Authentication / Pinlock Check"]
 D --> E["Initialize Core Modules & Dashboard UI"]
@@ -18,7 +18,7 @@ E --> I["Socket & Polling Module"]
 E --> J["Settings Module"]
 
 %% Settings Flow
-J --> K["Configure Settings:<br/>• Confirmations per coin<br/>• API keys & RPC nodes<br/>• Fiat currency (170+)<br/>• PIN & permissions<br/>• Backup (JSON/Google Drive)"]
+J --> K["Configure Settings:<br/>• Confirmations per coin<br/>• API keys & RPC nodes<br/>• Fiat currency (170+)<br/>• PIN & permissions<br/>• Language<br/>• Encrypted backup (JSON/Google Drive) & restore<br/>• Team invite"]
 K --> E
 
 %% Currency/Address Management Flow
@@ -53,7 +53,7 @@ Q --> Q1{"Currency Type?"}
 
 Q1 -- "BTC/LTC/DOGE/DASH/BCH" --> R1["Standard UTXO Address"]
 Q1 -- "Lightning" --> R2["Generate Invoice:<br/>BOLT11 / LNURL"]
-Q1 -- "ETH/ERC20/L2" --> R3["EVM Address<br/>(Base/Arbitrum/Polygon/BSC)"]
+Q1 -- "ETH/ERC20/L2" --> R3["EVM Address<br/>(Base/Arbitrum/Polygon/BSC)<br/>ERC-20: per-chain decimals lookup (cached)"]
 Q1 -- "Monero" --> R4["Stealth Address +<br/>View Key for Scanning"]
 Q1 -- "Kaspa" --> R5["Kaspa Address<br/>(40-bit bech32 checksum)"]
 Q1 -- "Nano/Nimiq" --> R6["Native Address Format"]
@@ -83,13 +83,14 @@ V --> W["Dashboard: Requests Section"]
 H --> X["Open Monitoring Connection"]
 X --> X1{"Connection Type?"}
 
-X1 -- "WebSocket" --> X2["Real-time via:<br/>BlockCypher, mempool.space"]
-X1 -- "Polling" --> X3["Interval polling via<br/>block explorers"]
+X1 -- "WebSocket" --> X2["Real-time via:<br/>BlockCypher, mempool.space,<br/>Alchemy (ETH/L2), Nano nodes"]
+X1 -- "Polling" --> X3["Interval polling via<br/>block explorers<br/>(primary for Kaspa/Nimiq, 5s)"]
 X1 -- "Personal Node" --> X4["Direct RPC:<br/>Electrum, Infura, Alchemy"]
 X1 -- "Lightning Node" --> X5["Invoice status via:<br/>LND / Core Lightning / LNbits / Spark / NWC API"]
 X1 -- "Monero Node" --> X6["View key scanning via:<br/>Remote node / LWS"]
 
 X2 --> Y
+X2 -. "socket closed / failed" .-> X3
 X3 --> Y
 X4 --> Y
 X5 --> Y
@@ -133,6 +134,7 @@ AA --> AA1["Await User Action:<br/>• New request<br/>• View details/history<
 AA1 --> P
 AA1 --> L
 AA1 --> K
+AA1 --> TI["Team Invite:<br/>• Encrypted package via proxy (1 week)<br/>• Link or QR<br/>• Installs in Cashier mode<br/>• Public keys only, no seed or PIN"]
 ```
 
 ---
@@ -185,7 +187,8 @@ CU3 --> BU4
 | Ethereum           | WebSocket (Alchemy)       | Polling (Infura)    | Custom RPC       |
 | L2 (Base/Arb/Poly) | Alchemy Enhanced API      | Standard RPC        | Custom RPC       |
 | Monero             | View key scanning         | —                   | Remote node, LWS |
-| Kaspa              | REST API polling          | —                   | —                |
+| Kaspa              | REST API polling (5s)     | —                   | —                |
+| Nimiq              | REST API polling (5s)     | —                   | —                |
 | Litecoin           | WebSocket                 | Polling             | Electrum         |
 | Nano               | WebSocket                 | Polling             | —                |
 
@@ -220,7 +223,7 @@ CU3 --> BU4
 
 ### 5. Transaction Monitoring
 
-- WebSocket for instant notifications (preferred)
+- WebSocket for instant notifications (preferred; Kaspa and Nimiq poll by default)
 - Polling fallback for reliability
 - Personal node connections for privacy
 - View key scanning for Monero privacy preservation
