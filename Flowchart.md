@@ -9,6 +9,9 @@ A["Index.html Loaded"] --> B["Load Config, Assets, Active Language File, & Local
 B --> C["Initialize JS Libraries:<br/>• sjcl.js (Crypto primitives)<br/>• crypto_utils.js (secp256k1, hashing, encoding)<br/>• bip39_utils.js (HD wallet derivation)"]
 C --> D["User Authentication / Pinlock Check"]
 D --> E["Initialize Core Modules & Dashboard UI"]
+D -.-> D1{"Seed encrypted with<br/>passkey? (Android, opt-in)"}
+D1 -- "No (default)" --> D2["Seed read with PIN-derived key"]
+D1 -- "Yes" --> D3["Seed locked until<br/>PIN, then biometrics<br/>(5 min unlock window)"]
 
 %% Core Modules Setup
 E --> F["Currency/Address Management Module"]
@@ -18,7 +21,7 @@ E --> I["Socket & Polling Module"]
 E --> J["Settings Module"]
 
 %% Settings Flow
-J --> K["Configure Settings:<br/>• Confirmations per coin<br/>• API keys & RPC nodes<br/>• Fiat currency (170+)<br/>• PIN & permissions<br/>• Language<br/>• Encrypted backup (JSON/Google Drive) & restore<br/>• Team invite"]
+J --> K["Configure Settings:<br/>• Confirmations per coin<br/>• API keys & RPC nodes<br/>• Fiat currency (170+)<br/>• PIN & permissions<br/>• Biometric seed encryption (Android)<br/>• Language<br/>• Encrypted backup (JSON/Google Drive) & restore<br/>• Team invite"]
 K --> E
 
 %% Currency/Address Management Flow
@@ -30,7 +33,10 @@ L --> L4["Monero View Key Import"]
 L --> L5["Lightning Node Connect:<br/>LND / Core Lightning / LNbits / Spark / NWC"]
 
 L1 --> M["Save to Local Storage"]
-L2 --> M
+L2 --> L2a{"Seed locked?"}
+L2a -- "Yes" --> L2b["Biometric unlock"]
+L2b --> M
+L2a -- "No" --> M
 L3 --> M
 L4 --> M
 L5 --> M
@@ -150,6 +156,7 @@ subgraph "crypto_utils.js"
     CU2["Hash Functions<br/>SHA256, RIPEMD160,<br/>Keccak256"]
     CU3["Address Encoding<br/>Base58, Bech32,<br/>CashAddr, Kaspa Bech32"]
     CU4["WIF Encoding"]
+    CU5["AES + Passkey Envelope<br/>pk_wrap / pk_seal<br/>(PRF key wraps data key)"]
 end
 
 subgraph "bip39_utils.js"
@@ -201,13 +208,14 @@ CU3 --> BU4
 - Loads HTML, config, assets, and language files
 - Initializes pure JavaScript crypto libraries (no WASM dependencies)
 - Checks PIN/authentication before showing admin features
+- On Android with biometric seed encryption enabled, the seed stays locked until a fingerprint or face unlock; PIN encryption remains the default everywhere else
 
 ### 2. Core Modules
 
 - **Currency Management:** Add addresses manually, from seed, or extended keys
 - **Payment Processing:** Create requests with fiat-pegged amounts
 - **Blockchain Monitoring:** Real-time transaction detection
-- **Settings:** Confirmations, API keys, backup, permissions
+- **Settings:** Confirmations, API keys, backup, permissions, biometric seed encryption
 
 ### 3. Address Management
 
