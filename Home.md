@@ -201,6 +201,8 @@ Backup options:
 * **JSON file download** — Manual backup
 * **Google Drive sync** — Automatic backup on every change
 
+If you have enabled biometric seed encryption (see 7.9), backups are encrypted with your seed phrase, so they can only be created while the seed is unlocked. Drive sync waits for your next biometric unlock instead of falling back to a weaker lock.
+
 See Bitrequest's [Privacy Policy](https://github.com/bitrequest/bitrequest.github.io/wiki/Privacy-Disclaimer#backups-with-google-drive).
 
 ### 7.8 Restore from Backup
@@ -214,6 +216,18 @@ Restore data from a previous backup or import from a different device. Device-lo
 | Cashier | View-only, create requests only |
 
 PIN protection prevents unauthorized address changes or viewing sensitive request details.
+
+**Seed phrase encryption**
+
+By default your seed phrase is encrypted on your device with a key derived from your PIN. This keeps it out of plain sight, but it is not a substitute for a locked device or a hardware wallet.
+
+On Android devices with fingerprint or face unlock (tested in Chrome and Brave), you can switch to **biometric encryption** under Settings → Biometrics, or accept the offer shown after you open your seed with the PIN. The seed is then encrypted with a secret held by a passkey on your device, so a copy of the app's browser storage alone can no longer decrypt it.
+
+* The PIN stays as the app lock. It is always asked before showing your secret phrase, private keys, view keys or key derivations, followed by your fingerprint or face.
+* After a biometric unlock the seed stays available for 5 minutes, or until the app goes to the background.
+* Biometrics are never required for a PIN-only wallet; declining the offer keeps everything as it was, and you can switch back at any time in Settings → Biometrics.
+* **Your written seed phrase is the only recovery.** If the passkey is lost or deleted (new phone, cleared browser data, removed from your password manager), choose "Passkey lost? Use your secret phrase" and re-enter your phrase. Keep it written down.
+* Desktop and iOS keep the PIN encryption for now.
 
 ### 7.10 API Keys
 Enter your own API keys for dedicated quotas. By default, Bitrequest's shared API keys are used, which may reach limits under heavy usage.
@@ -291,7 +305,7 @@ These implementations are available as standalone libraries for other projects:
 | Library | Description | Link |
 |---------|-------------|------|
 | **bip39-utils-js** | BIP39/BIP32 HD wallet utilities | [GitHub](https://github.com/bitrequest/bip39-utils-js) |
-| **crypto-utils-js** | Low-level crypto (secp256k1, hashing, encoding) | [GitHub](https://github.com/bitrequest/crypto-utils-js) |
+| **crypto-utils-js** | Low-level crypto (secp256k1, hashing, encoding, AES, passkey envelope encryption) | [GitHub](https://github.com/bitrequest/crypto-utils-js) |
 | **xmr-utils-js** | Monero cryptographic utilities | [GitHub](https://github.com/bitrequest/xmr-utils-js) |
 
 ### 8.4 API Proxy
@@ -424,6 +438,8 @@ These native apps are wrappers for the PWA [bitrequest.github.io](https://bitreq
 * Native sharing
 * App store discoverability
 
+Biometric seed encryption (7.9) is available on Android only for now.
+
 ---
 
 ## 13. Test Suites
@@ -431,7 +447,7 @@ These native apps are wrappers for the PWA [bitrequest.github.io](https://bitreq
 Interactive test suites for verifying crypto implementations:
 
 * **[BIP39 Utils Tests](https://bitrequest.github.io/unit_tests/bip39_utils.html)** — HD wallet derivation, xpub/kpub generation
-* **[Crypto Utils Tests](https://bitrequest.github.io/unit_tests/crypto_utils.html)** — Address generation, hashing, encoding
+* **[Crypto Utils Tests](https://bitrequest.github.io/unit_tests/crypto_utils.html)** — Address generation, hashing, encoding, passkey envelope encryption
 * **[XMR Utils Tests](https://bitrequest.github.io/unit_tests/xmr_utils.html)** — Address generation, Monero related cryptography
 
 ---
