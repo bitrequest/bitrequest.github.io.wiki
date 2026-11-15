@@ -72,6 +72,7 @@ You are **solely responsible** for:
 * Maintaining secure backups of your data, and keeping your written seed phrase safe (it is the only backup of your seed; app backups never contain it)
 * Keeping share links to backups, team invites and CSV exports private (anyone holding a link can open the file it points to)
 * Setting appropriate PIN protection
+* If you enable biometric seed encryption, keeping your written seed phrase safe and managing the passkey on your device. If the passkey is lost or deleted, the written seed phrase is the only way to regain access and we cannot recover it
 * Safeguarding access credentials for connected nodes
 
 ### 3.3 Compliance
@@ -100,6 +101,7 @@ By using Bitrequest, you acknowledge and accept that:
 * Exchange rates displayed may be delayed, inaccurate, or differ from actual market rates
 * WebSocket connections and polling may fail to detect transactions
 * Zero-confirmation transactions carry risk of double-spending
+* Biometric seed encryption depends on your device, browser and operating system. It may be unavailable, stop working after a system change, or lose its passkey, and funds can be lost if you have no written seed phrase
 
 ### 4.3 Node and API Risks
 By using Bitrequest, you acknowledge and accept that:
@@ -177,6 +179,7 @@ Bitrequest integrates with third-party services including but not limited to:
 * URL shorteners (Bitly)
 * Cloud services (Google Drive)
 * Node services (Infura, Alchemy)
+* Your device's passkey and password manager (biometric seed encryption)
 
 ### 8.2 No Responsibility
 We are **not responsible** for:
