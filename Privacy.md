@@ -21,7 +21,19 @@ Bitrequest does not store any personal data on external servers.
 - API keys you enter yourself
 - BIP39 seed phrase (if generated)*
 
-***The BIP39 seed phrase is generated and stored on your device, encrypted with AES under a key derived from your PIN. It is not accessible by third parties and never leaves your device. Backups never contain the seed phrase; your written seed phrase is the only backup of it.**
+***The BIP39 seed phrase is generated and stored on your device, encrypted with AES under a key derived from your PIN, or, if you enable biometric encryption on Android, under a random key protected by a passkey on your device (see Biometrics below). It is not accessible by third parties and never leaves your device. Backups never contain the seed phrase; your written seed phrase is the only backup of it.**
+
+---
+
+## Biometrics (Passkey)
+
+On Android devices with fingerprint or face unlock, you can optionally protect your seed phrase with a passkey (WebAuthn) instead of the PIN-derived key.
+
+- The passkey is created and stored by your device or password manager. Depending on your device settings, your password manager provider (for example Google) may sync it between your devices
+- Your fingerprint or face is checked by your device only. Bitrequest never receives biometric data
+- Nothing about the passkey is sent to Bitrequest servers, the proxy or Google Drive, and backups never contain it
+- If the passkey is lost or deleted, your written seed phrase is the only way to regain access. Bitrequest cannot recover it for you
+- The app creates a passkey named "Bitrequest biometrics" each time you enable the feature. Turning the feature off does not delete it, so remove old ones in your password manager
 
 ---
 
@@ -111,7 +123,7 @@ This allows Bitrequest to backup and restore using the appdata folder in Google 
 
 Alternatively, you can download manual JSON backups without using Google Drive.
 
-Backups are always encrypted: with your seed phrase if you have one, otherwise with a key derived from your PIN. They never contain your seed phrase or private keys. They do contain your payment history, receiving addresses, extended public keys and any API keys you configured, so keep backup files private.
+Backups are always encrypted: with your seed phrase if you have one, otherwise with a key derived from your PIN. With biometric encryption enabled, backups can only be created while the seed is unlocked, so a Drive sync can be delayed until your next biometric unlock. They never contain your seed phrase or private keys. They do contain your payment history, receiving addresses, extended public keys and any API keys you configured, so keep backup files private.
 
 ---
 
